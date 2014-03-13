@@ -2,7 +2,7 @@ voglgen reads the various GL/GLX spec and .txt files under the "glspec" director
 
 There are two scripts under the bin directory that will run voglgen for you (set your current dir to "glspec"): bin/voglgen_run.sh, bin/voglgen_copy.sh
 
-voglgen_run.sh writes all the generated .inc files into the bin directory. To use these newly generated files in future builds, run voglgen_copy.sh.
+voglgen_run.sh dumps the generated .inc files into the bin directory. To use these newly generated files in future builds, run voglgen_copy.sh.
 
 Run "voglgen --debug" to get a summary of all the GL/GLX entrypoints we currently support.
 
