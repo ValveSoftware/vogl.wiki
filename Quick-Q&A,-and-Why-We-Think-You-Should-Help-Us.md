@@ -1,8 +1,8 @@
-We were asked a simple question shortly after vogl's open source release: "why should I help you on vogl?" Basically, if you want to see more games on Linux, then game developers are going to need _much_ better tools for graphics (and CPU!) debugging. The existing open source tools fill important niches but they aren't what game developers need or expect coming from other platforms.
+We were asked a simple question shortly after vogl's open source release: "why should I help you on vogl?" Basically, if you want to see more games on Linux then game developers are going to need much better tools for graphics (and CPU!) debugging. The existing open source tools fill important niches but they aren't what game developers need or expect coming from other platforms.
 
 ***
 
-The other question we get a lot: "What does vogl do that apitrace can't?" vogl does full-stream tracing/replaying, just like apitrace, but more importantly it can do "deep" GL state snapshots which are fully serializable and restorable to brand new GL contexts. The entire state vector is restored in a way that allows us to continue playing back your app's GL calls as if nothing happened. Also, we feel strongly that a debugger built on non-restorable state snapshots can't be fully trusted or tested.
+The other question we get a lot: "What does vogl do that apitrace can't?" Right now vogl does full-stream tracing/replaying, just like apitrace, but more importantly it can do "deep" GL state snapshots which are fully serializable and restorable to brand new GL contexts. The entire state vector is restored in a way that allows us to continue playing back your app's GL calls as if nothing happened. Also, we feel strongly that a debugger built on non-restorable state snapshots can't be fully trusted or tested. 
 
 Both vogl's tracer and replayer are able to make state snapshots, and the same classes are used in both scenarios. This is a critical feature, because trying to debug huge X minute full-stream traces leads to incredibly slow debugging workflows.
 
