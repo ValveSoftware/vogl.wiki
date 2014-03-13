@@ -145,3 +145,9 @@ Optionally, the first line of this file can specify the # of frames to capture (
 ```voglreplay --find q3_trace.bin --find_param 0x431 --find_namespace GLtexture```
 
 There are many more --find options, see the help text for info. You can also just dump to JSON and grep the results but that can be a huge pain (due to aliasing and lack of context).
+
+*** 
+
+**To dump trace statistics (GL func and extension histogram, etc.):**
+
+```voglreplay --info trace.bin```
