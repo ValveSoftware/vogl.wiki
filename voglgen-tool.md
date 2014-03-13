@@ -1,4 +1,4 @@
-voglgen reads the various GL/GLX spec and .txt files under the "glspec" directory and creates numerous C .inc files which are used to auto-generate the interceptor's GL/GLX entrypoints, generate macros which fill in the function/parameter/type/etc. tables, and create the interceptor's linker script.
+voglgen reads the various GL/GLX spec and .txt files under the "glspec" directory and creates numerous C .inc files which are used to generate the interceptor's GL/GLX entrypoints. It also generates a ton of macro invocations which fill in the function/parameter/type/etc. tables and create the interceptor's linker script.
 
 There are two scripts under the bin directory that will run voglgen for you (set your current dir to "glspec"): bin/voglgen_run.sh, bin/voglgen_copy.sh
 
