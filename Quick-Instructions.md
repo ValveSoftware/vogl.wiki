@@ -32,7 +32,7 @@ If this works libvogltrace will wait for a keypress very early during initializa
 
 ***
 
-**To convert a apitrace .trace file to our trace format**
+**To convert a apitrace .trace file to our trace format:**
 
 You basically just trace apitrace's glretrace app in --benchmark mode (so apitrace doesn't do tons of glGetErrors):
 
