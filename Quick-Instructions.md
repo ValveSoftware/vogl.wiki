@@ -102,8 +102,9 @@ voglreplay32 trimmed.bin --endless
 
 ***
 
-To play back a trace in basic "interactive" mode:
-voglreplay32 trace -interactive
+**To play back a trace in basic "interactive" mode:**
+
+```voglreplay32 trace -interactive```
 
 There will be no keyframes so seeking will be slow. (I'll add a wiki on this soon.)
 
