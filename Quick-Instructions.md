@@ -7,6 +7,7 @@ First, make sure you have the right build of vogl. If your app is 32-bit, you ne
 Here's a really simple example bash script that'll trace the specified command line:
 
 ```code
+# trace.sh
 #!/bin/bash
 export VOGL_CMD_LINE="--vogl_debug --vogl_dump_stats --vogl_tracefile trace.bin --vogl_pause"
 export LD_PRELOAD=/home/richg/dev/vogl_build/bin/libvogltrace32.so
@@ -28,6 +29,18 @@ If this works libvogltrace will wait for a keypress very early during initializa
 ```code
 /home/richg/dev/vogl_build/bin/voglreplay32 trace
 ```
+
+***
+
+****To convert a apitrace .trace file to our trace format****
+
+You basically just trace apitrace's glretrace app in --benchmark mode (so apitrace doesn't do tons of glGetErrors):
+
+trace.sh glretrace blah.trace --benchmark
+
+libvogltrace32/64.so will sit in between glretrace and the driver and capture all its calls to a vogl .bin trace file. We test apitrace capturing in our regression suite so we make sure it's very reliable.
+
+You can do single/multi-frame snapshots of glretrace's output too, it's just another GL/GLX app to us.
 
 ***
 
