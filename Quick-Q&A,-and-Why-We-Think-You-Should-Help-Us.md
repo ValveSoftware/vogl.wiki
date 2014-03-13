@@ -1,4 +1,4 @@
-We were asked a simple question shortly after vogl's open source release: "why should I help you on vogl?" Basically, if you want to see more games on Linux then game developers are going to need much better tools for graphics (and CPU!) debugging. The existing open source tools fill important niches but they aren't what game developers need or expect coming from other platforms.
+We were asked a simple question shortly after vogl's open source release: "why should I help you on vogl?" Basically, if you want to see more games on Linux then game developers are going to need much better tools for graphics (and CPU!) debugging. The existing open source tools fill important niches, but in general these tools are not tuned or optimized for the needs of game developers.
 
 ***
 
