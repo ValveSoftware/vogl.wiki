@@ -130,17 +130,17 @@ Optionally, the first line of this file can specify the # of frames to capture (
 
 ***
 
-*  **To search a trace for all ```glXCreateContext``` calls:**
+**To search a trace for all ```glXCreateContext``` calls:**
 
 ```voglreplay --find trace -find_func glXCreateContext```
 
 *** 
 
-* **To search a trace for all instances of GL_DIFFUSE in any parameter:**
+**To search a trace for all instances of GL_DIFFUSE in any parameter:**
 
 ```voglreplay --find trace -find_param GL_DIFFUSE```
 
-* **To search a trace for all uses of texture handle 0x431 (or whatever) in a parameter or parameter array:**
+**To search a trace for all uses of texture handle 0x431 (or whatever) in a parameter or parameter array:**
 
 ```voglreplay --find q3_trace.bin --find_param 0x431 --find_namespace GLtexture```
 
