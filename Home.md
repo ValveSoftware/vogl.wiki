@@ -5,3 +5,5 @@
 [Notes on vogl limitations](https://github.com/ValveSoftware/vogl/wiki/Notes-on-vogl-limitations)
 
 [Current GL Compatibility](https://github.com/ValveSoftware/vogl/wiki/Current-GL-Compatibility)
+
+[voglgen tool](https://github.com/ValveSoftware/vogl/wiki/voglgen-tool)
