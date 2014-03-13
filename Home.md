@@ -1,3 +1,5 @@
 [Quick Tracing/Replaying/Trimming Instructions](https://github.com/ValveSoftware/vogl/wiki/Quick-Instructions)
 
 [Notes on vogl limitations](https://github.com/ValveSoftware/vogl/wiki/Notes-on-vogl-limitations)
+
+[Current GL Compatibility](https://github.com/ValveSoftware/vogl/wiki/Current-GL-Compatibility)
