@@ -1,5 +1,3 @@
-Note: Work in progress
-
 ***
 
 Full-stream tracing using libvogltrace32/64.so:
