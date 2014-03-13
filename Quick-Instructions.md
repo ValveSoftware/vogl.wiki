@@ -86,7 +86,7 @@ voglreplay32 --parse dump/jdump newtrace.bin
 
 ***
 
-**To trim any type of trace (full-stream or an already trimmed trace) to a new trace:**
+**To trim any type of trace (full-stream or a already trimmed trace) to a new trace file:**
 
 ```code
 voglreplay32 newtrace.bin --trim_file trimmed.bin --trim_len 2 --trim_frame 10
@@ -94,7 +94,7 @@ voglreplay32 newtrace.bin --trim_file trimmed.bin --trim_len 2 --trim_frame 10
 
 ***
 
-**To play back a trace endlessly (especially useful for trimmed traces):**
+**To play back a trace endlessly (useful for very short trimmed traces):**
 
 ```code
 voglreplay32 trimmed.bin --endless
@@ -105,11 +105,11 @@ voglreplay32 trimmed.bin --endless
 To play back a trace in basic "interactive" mode:
 voglreplay32 trace -interactive
 
-There will be no keyframes so seeking will be slow. (I'll post docs on this soon.)
+There will be no keyframes so seeking will be slow. (I'll add a wiki on this soon.)
 
-Hit space to pause, s for slow mode, left/right arrows while paused to seek (ctrl, shift, alt + left/right seek further) - see the voglreplay help text for more keys.
+Hit space to pause, s for slow mode, left/right arrows while paused to seek (ctrl, shift, alt + left/right seek further) - see the voglreplay help text for more keys. The J and T keys will trim at the current trace position.
 
-Note: The replay will flicker while paused on a single frame because we now restore the frontbuffer during a snapshot restore, play the frame back, then swap and rewind (which changes the frontbuffer again). we'll be adding a low-level flag to disable restoring the front buffer.
+Note: The replay will flicker while paused on a single frame at the moment because we now restore the frontbuffer's contents during a snapshot restore. After the snapshot restore we play the frame back, then swap (which changes the frontbuffer again) and rewind. we'll be adding a low-level flag to disable restoring the front buffer.
 
 ***
 
