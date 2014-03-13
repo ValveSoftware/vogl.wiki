@@ -36,7 +36,7 @@ If this works libvogltrace will wait for a keypress very early during initializa
 
 You basically just trace apitrace's glretrace app in --benchmark mode (so apitrace doesn't do tons of glGetErrors):
 
-trace.sh glretrace blah.trace --benchmark
+```trace.sh glretrace blah.trace --benchmark```
 
 libvogltrace32/64.so will sit in between glretrace and the driver and capture all its calls to a vogl .bin trace file. We test apitrace capturing in our regression suite so we make sure it's very reliable.
 
