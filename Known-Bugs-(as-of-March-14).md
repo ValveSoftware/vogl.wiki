@@ -4,6 +4,6 @@ I've corrected these issues internally - still testing them and will push the fi
 
 - Assertions while snapshotting or restoring genned, but never used display lists
 
-Also, never used display lists are now serialized.
+Also, genned but never used display lists are now properly serialized/deserialized.
 
 - Just started testing the new GL code written over the previous few weeks on AMD for the first time - fixing the inevitable problems.
