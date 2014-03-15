@@ -118,7 +118,7 @@ If your desktop resolution is limited to (say for example) 1024x768, but the tra
 
 * Tracing on driver X and playing back (or snapshotting) on driver Y is not well tested
 
-There are probably dragons here. We're testing this more often now that we have a regression test, but this scenario can be challenging. We have successfully played back a number of titles on AMD that were recorded on NVidia, for example. (But some diverge for obvious reasons, like Doom3 which uses a number of NVidia extensions missing on AMD.)
+There are probably dragons here. We're testing this more often now that we have a regression test, but this scenario can be challenging. We have successfully played back a number of titles on AMD that were recorded on NVidia, for example. But some diverge for obvious reasons, like Doom3 which uses a number of NVidia extensions missing on AMD.
 
 * If the traced app crashes, or exits without destroying its contexts, the tracer can't save the last ~2 screen captures when using --vogl_dump_jpeg_screenshots or --vogl_dump_png_screenshots
 
