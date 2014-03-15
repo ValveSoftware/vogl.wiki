@@ -2,9 +2,9 @@
 
 - vogl_gl_replayer::process_entrypoint_msg_print_detailed_context() - added a NULL ptr check on m_pCur_gl_packet (we made some changes at the very latest minute to allow packets to be pushed into the replayer individually and we're still fixing some regressions)
 
-- Fixed Assertions while snapshotting or restoring genned, but never used display lists
+- Fixed asserts while snapshotting or restoring genned, but never used display lists
 
-Also, genned but never used display lists are now properly serialized/deserialized.
+- Genned but never used display lists are now properly serialized/deserialized (discovered because apitrace doesn't support glXUseXFont(), and glxspheres uses this GLX API to fill in its display lists - so we would never see the glXUseXFont() calls)
 
 - Tested all the new GL code written over the previous few weeks on AMD for the first time - fixed some core profile issues. 
 The default framebuffer's front buffer and depth/stencil surfaces are failing to snapshot on fglrx. I don't know why; the same code works fine on NVidia. Still investigating, and I just started the ball rolling with AMD.
