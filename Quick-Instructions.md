@@ -26,12 +26,6 @@ If for some reason LD_PRELOAD isn't your thing then go ahead and manually load l
 
 ***
 
-**How to detect if libvogltrace is present:**
-
-See if you can successfully dlsym() ```gliGetProcAddressRAD```.
-
-***
-
 **Basic replay of a trace:**
 
 ```code
@@ -161,3 +155,9 @@ There are many more --find options, see the help text for info. You can also jus
 **To dump trace statistics (GL func and extension histogram, etc.):**
 
 ```voglreplay --info trace.bin```
+
+***
+
+**How to detect if libvogltrace is present:**
+
+See if you can successfully dlsym() ```gliGetProcAddressRAD```.
