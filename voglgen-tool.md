@@ -6,5 +6,5 @@ voglgen_run.sh dumps the generated .inc files into the bin directory. To use the
 
 Run "voglgen --debug" to get a summary of all the GL/GLX entrypoints we currently support.
 
-We'll add more info soon on how to add new GL/GLX or custom functions to the whitelist, etc. Right now we're limited to the old GL spec files, which are no longer updated and stuck at GL v4. We would like to add support for the new Khronos XML spec format pretty soon.
+We'll add more info soon on how to add new GL/GLX or custom functions to the whitelist, etc. Right now we're limited to the old GL spec files, which are no longer updated and stuck at GL v4.0. We would like to add support for the new Khronos XML spec format pretty soon.
 
