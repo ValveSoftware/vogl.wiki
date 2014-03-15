@@ -124,7 +124,7 @@ export LD_PRELOAD=/home/richg/dev/vogl_build/bin/libvogltrace32.so
 $*
 ```
 
-Now launch your app using this script, which uses ```"--vogl_tracepath X"``` vs. ```"--vogl_tracefile X"```. The tracer will monitor the current and trace directories for a file named ```"__trigger_capture__"```. Once it sees this file it'll capture the *next* frame to a trace file to the trace file.
+Now launch your app using this script, which uses ```"--vogl_tracepath X"``` vs. ```"--vogl_tracefile X"```. The tracer will monitor the current and trace directories for a file named ```"__trigger_capture__"```. Once it sees this file it'll capture the *next* frame to a trace file (i.e. immediately after the next glXSwapBuffers).
 
 Optionally, the first line of this file can specify the # of frames to capture ("all" = all remaining frames, or until the file named ```"__stop_capture__"``` is detected). The optional 2nd line can contain the base filename of the resulting trace file.
 
