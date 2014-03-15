@@ -6,7 +6,7 @@
 
 [Release Notes](https://github.com/ValveSoftware/vogl/wiki/Change-Notes)
 
-## References:
+## Docs:
 
 [Current GL Compatibility](https://github.com/ValveSoftware/vogl/wiki/Current-GL-Compatibility)
 
