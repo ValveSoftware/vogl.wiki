@@ -8,7 +8,7 @@ Here's the bonus content we didn't have time to cover:
 
 http://richg42.blogspot.com/2014/01/vogl-opengl-tracerdebugger-bonus-content.html
 
-Or watch this Youtube video of our Steam Dev Days presentation and demo here - fast forward to **33:33**:
+Or watch the Youtube video of our Steam Dev Days presentation and demo here - fast forward to **33:33**:
 
 http://www.youtube.com/watch?v=45O7WTc6k2Y
 
