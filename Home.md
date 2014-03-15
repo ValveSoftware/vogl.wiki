@@ -8,4 +8,6 @@
 
 [Current GL Compatibility](https://github.com/ValveSoftware/vogl/wiki/Current-GL-Compatibility)
 
+[Map of the codebase](https://github.com/ValveSoftware/vogl/wiki/Map-of-the-Codebase)
+
 [voglgen tool](https://github.com/ValveSoftware/vogl/wiki/voglgen-tool)
