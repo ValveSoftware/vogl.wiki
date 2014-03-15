@@ -118,7 +118,7 @@ You'll get warnings if you call GetProcAddress() on GL/GLX functions that are no
 
 * Replayer always renders to a window
 
-This causes problems with our regression test. If your desktop resolution is limited to (say for example) 1024x768, but the trace wants a 1600x1200 window, it'll play back OK except the default framebuffer's backbuffer will not be fully retrievable. This causes problems for things like the regression test, which want to read the backbuffer's full contents and compute a CRC. I'm guessing pbuffers will solve this.
+If your desktop resolution is limited to (say for example) 1024x768, but the trace wants a 1600x1200 window, it'll play back OK except the default framebuffer's backbuffer will not be fully retrievable. This causes problems for things like the regression test, which want to read the backbuffer's full contents and compute a CRC. I'm guessing pbuffers will solve this.
 
 * Tracing on driver X and playing back (or snapshotting) on driver Y is not well tested
 
