@@ -1,4 +1,4 @@
-All debuggers have limitations. Most of the time, you don't really know what they are until they pop up while you're trying to debug something (usually at the worst time, after wasting many hours). So here's a list of vogl limitations/issues I've been compiling (which will go up on the wiki once it's setup):
+All debuggers have limitations. Most of the time, you don't really know what they are until they pop up at 3am after debugging something all day. So here's a list of vogl limitations/issues I've been compiling (which will go up on the wiki once it's setup):
 
 * We don't support LD_PRELOAD-style tracing on Optimus setups. 
 
