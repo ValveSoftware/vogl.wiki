@@ -30,3 +30,39 @@ This test doesn't work on AMD when I run it directly either.
 
 - Replayer's simple function handler now doesn't core dump when the packet calls a missing GL function (typically these are extensions present on one driver but not another - happens with Doom3 when traced on NV but played back on AMD).
 
+**General Summary of Changes Since Steam Dev Days and Before Going Public**
+
+We made a lot of progress behind the scenes since Steam Dev Days. This note covers the non-UI aspects of the project:
+
+- We've now got the beginnings of a tracer/replayer correctness and smoke test process, currently under bin_richg. The test currently plays back a bunch of prerecorded apitraces using glretrace, traces this with our tracer, replays, the trims and replays again. Backbuffer CRC's (or per-component checksums with a comparison threshold for titles using MSAA) are checked all throughout the process to ensure everything went as expected. 
+
+Mike is going to be tightening up the regression test soon by moving it into a better location and rewriting it in C (vs. random bash scripts). We run this test whenever the tracer or replayer is modified, and I continue to expand the test suite and add game/sample traces.
+
+I plan on adding tests to test binary->JSON conversion (and back) don't regress next.
+
+- All gtruc 3.x samples are now traceable/replayable.
+I'm going to work on GL 4.x support after 3.x. is solid. I'm seeing very few GL 4.x games in the wild right now, honestly.
+
+We can now snapshot and restore the following new state:
+
+- Transform feedback
+
+- The contents of default framebuffers (except for MSAA default framebuffers - on the todo list). Blitted to a GL texture internally, then saved.
+
+- Renderbuffer contents (both MSAA and regular). Also blitted to a GL texture internally, then saved.
+
+- Full support for lossless save/restore of MSAA textures (both 2D and 2D_ARRAY).
+We now support all GL 4.x texture types for save/restore except for cubemap arrays, which should be easy.
+
+- Saving and restoring regular and MSAA stencil buffers is now fully supported. Saving/restoring stencil and MSAA stencil in GL 3.x requires a lot of quad passes, but it works. 
+We use a temporary separate context (and sharelists) to do the blits and quad passes to avoid perturbing the app's context state.
+
+- UI now supports viewing depth/stencil buffers. Currently, the UI can only display the individual bytes of the depth/stencil texture data - LunarG is working on fixing this for us.
+
+- Arbitrary trace packets can now be composed on the fly and individually supplied to the GL replayer class. (Before, it only would read packets from a trace stream.)
+
+- Just added today: Support for pixel unpack buffers (for glTexImage2D, etc. calls) to tracer and replayer for Steam 10ft. Will check this in tomorrow or Wednesday.
+
+- Support for multisampled texture arrays is in, but needs to be tested which I just started to work on (but got sidetracked by Steam 10ft UI support).
+
+- Improved GLenum to string conversion. Still some work to do here, the GLenum spec data which guides the conversion is crappy. Regal probably has better code to do this, which we might grab at some point.
