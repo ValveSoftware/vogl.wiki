@@ -2,9 +2,9 @@ All debuggers have limitations. Most of the time, you don't really know what the
 
 * We don't support LD_PRELOAD-style tracing on Optimus setups. 
 
-I would like to support it, but honestly it's challenging enough to do this on vanilla desktop stacks. Once you throw 2 drivers in there all bets are off with all the tracers I've tried. Any help in this area would be great.
+We would like to support it, but honestly it's challenging enough to do this on vanilla desktop stacks. Once you throw 2 drivers in there all bets are off with all the tracers I've tried. Any help in this area would be great.
 
-We do support manually loading our tracer (libvogltrace32/64.so) on Optimus, but it's not something I've had the time to test much. To do this, manually load libvogltrace and dlsym() the gliGetProcAddressRAD()function (to be renamed to voglGetProcAddress()).
+We do support manually loading our tracer (libvogltrace32/64.so) on Optimus, but it's not something we've had the time to test much. To do this, manually load libvogltrace and dlsym() the gliGetProcAddressRAD()function (to be renamed to voglGetProcAddress()).
 
 If you _purposely_ want to make libvogltrace (or apitrace's tracer) crash, then just go through the painful install process to get a bleeding edge Optimus distro setup and give it a spin.
 
@@ -12,11 +12,7 @@ If you _purposely_ want to make libvogltrace (or apitrace's tracer) crash, then 
 
 This is typically not a problem because almost all apps just map a buffer, poke around inside the mapped region (reading and/or writing with the CPU), then unmap and move on.
 
-I'm currently working on removing this restriction during replaying (which is easy because we fully control all GL contexts during replaying), but reliably removing this limitation during tracing in all scenarios seems challenging.
-
-* PBO (pixel pack and unpack buffers) not supported in the current github drop
-
-This is already implemented and is being tested with Steam 10ft traces. I'll hopefully push it up by the end of the week.
+We're currently working on removing this restriction during replaying (which is easy because we fully control all GL contexts during replaying), but reliably removing this limitation during tracing in all scenarios seems challenging.
 
 * GL 4.x is not supported for full-stream or snapshotting
 
@@ -69,7 +65,7 @@ vogl can't snapshot state if the "root" context of a sharelist group is destroye
 
 * Forking while tracing
 
-I've encountered problems with this on some apps (mostly Mono ones I think). Needs investigation, we haven't tested it.
+We've encountered problems with this on some apps (mostly Mono ones I think). Needs investigation, we haven't tested it and it's low priority unless an important enough engine or title does it.
 
 * Try to delete your contexts before exiting
 
