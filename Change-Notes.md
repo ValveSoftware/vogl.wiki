@@ -11,6 +11,7 @@ The default framebuffer's front buffer and depth/stencil surfaces are failing to
 
 - Fixing core profile issues on g-truc samples - NV accepts some bad glGet's we were doing that AMD doesn't like.
 gl-320-fbo-depth32 does not play back at all on AMD, so I've removed it from the regression test for now.
+This test doesn't work on AMD when I run it directly either.
 
 - Got our regression test suite to work on AMD (several fixes incoming)
 
