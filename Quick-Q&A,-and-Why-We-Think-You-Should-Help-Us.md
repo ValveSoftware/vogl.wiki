@@ -1,5 +1,6 @@
-We were asked a simple question shortly after vogl's open source release: "why should I help you on vogl?" Basically, if you want to see more games on Linux then game developers are going to need much better tools for graphics (and CPU!) debugging. The existing open source tools fill important niches, but in general these tools are not tuned or optimized for the needs of game developers.
+Basically, we're in a titanic battle to tame GL over here and we need your help.
 
+We were asked a simple question shortly after vogl's open source release: "why should I help you on vogl?" Basically, if you want to see more games on Linux then game developers are going to need much better tools for graphics (and CPU!) debugging. The existing open source tools fill important niches, but in general these tools are not tuned or optimized for the needs of game developers.
 ***
 
 The other question we get a lot: "What does vogl do that apitrace can't?" Right now vogl does full-stream tracing/replaying, just like apitrace, but more importantly it can create (while intercepting or replaying) "deep" GL state snapshots which are fully serializable and restorable to brand new GL contexts. State snapshots are a critical feature, because debugging large (typically multi-gigabyte) full-stream traces is awkward at best. 
