@@ -2,7 +2,7 @@
 
 [Quick Tracing/Replaying/Trimming Instructions](https://github.com/ValveSoftware/vogl/wiki/Quick-Instructions)
 
-[Notes on vogl limitations](https://github.com/ValveSoftware/vogl/wiki/Notes-on-vogl-limitations)
+[vogl limitations](https://github.com/ValveSoftware/vogl/wiki/Notes-on-vogl-limitations)
 
 [Release Notes](https://github.com/ValveSoftware/vogl/wiki/Change-Notes)
 
