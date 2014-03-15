@@ -1,4 +1,4 @@
-** 3/14/14: Should be pushed tonight or tomorrow latest:
+**3/14/14: Should be pushed tonight or tomorrow latest:**
 
 - vogl_gl_replayer::process_entrypoint_msg_print_detailed_context() - added a NULL ptr check on m_pCur_gl_packet (we made some changes at the very latest minute to allow packets to be pushed into the replayer individually and we're still fixing some regressions)
 
