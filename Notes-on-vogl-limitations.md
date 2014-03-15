@@ -85,7 +85,7 @@ Also, not properly tearing down your contexts before exiting actually makes it v
 
 * Driver compat
 
-We've tested the most on NVidia, a moderate amount on AMD, and (unfortunately) very little on Intel's open source driver so far. (Not purposely - it's just a time limitation.) We mostly ping-pong between NVidia and AMD as driver bugs pop up and we wait for the vendor to provide us with fixes. A developer at LunarG is now helping us get vogl working on Intel's open source driver.
+We've tested the most on NVidia, a moderate amount on AMD, and (unfortunately) very very little on Intel's open source driver so far. (Not purposely - it's just a time limitation.) We mostly ping-pong between NVidia and AMD as driver bugs pop up and we wait for the vendor to provide us with fixes. A developer at LunarG is now helping us get vogl working on Intel's open source driver.
 
 * Program binary gotchas
 
