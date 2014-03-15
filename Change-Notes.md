@@ -1,5 +1,10 @@
 **3/14/14: Should be pushed to github tonight or tomorrow latest:**
 
+- All changes to get Steam 10ft UI tracing/replaying are in:
+
+PBO's used on various texture API's are now supported (both PIXEL_PACK and PIXEL_UNPACK buffers)
+Snapshotting while buffers are mapped during replaying is now supported (but still not during tracing - that will take some more thought)
+
 - vogl_gl_replayer::process_entrypoint_msg_print_detailed_context() - added a NULL ptr check on m_pCur_gl_packet (we made some changes at the very latest minute to allow packets to be pushed into the replayer individually and we're still fixing some regressions)
 
 - Fixed asserts while snapshotting or restoring genned, but never used display lists
@@ -18,4 +23,6 @@ This test doesn't work on AMD when I run it directly either.
 - Adding darwinia traces to the regression test, so we get some coverage of display list replaying and snapshotting.
 
 - Couple fixes for g-truc sample snapshotting on AMD
+
+
 
