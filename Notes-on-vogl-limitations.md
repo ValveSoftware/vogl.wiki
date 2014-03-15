@@ -6,7 +6,7 @@ I would like to support it, but honestly it's challenging enough to do this on v
 
 We do support manually loading our tracer (libvogltrace32/64.so) on Optimus, but it's not something I've had the time to test much. To do this, manually load libvogltrace and dlsym() the gliGetProcAddressRAD()function (to be renamed to voglGetProcAddress()).
 
-If you purposely want to make libvogltrace (or apitrace's tracer) crash, then just go through the painful install process to get a bleeding edge Optimus distro setup and give it a spin..
+If you _purposely_ want to make libvogltrace (or apitrace's tracer) crash, then just go through the painful install process to get a bleeding edge Optimus distro setup and give it a spin.
 
 * Can't take state snapshots during tracing or replaying while any buffers are currently mapped. 
 
@@ -127,4 +127,11 @@ There are probably dragons here. We're testing this more often now that we have 
 * If the traced app crashes, or exits without destroying its contexts, the tracer can't save the last ~2 screen captures when using --vogl_dump_jpeg_screenshots or --vogl_dump_png_screenshots
 
 Currently the tracer always uses a glReadPixels() with a set of pixel pack buffers to avoid stalling the pipeline when screen capturing is enabled. We couldn't find a reliable way of retrieving the final few frames when the app crashes, or when it failed to destroy its contexts on exit. It seemed cleaner to just not write the final few screenshots vs. risking core dumping the app as we attempt to make GL calls to retrieve the final few frames. We'll eventually add a mode that always does synchronous glReadPixels() if this is important.
+
+* All trace packets during trimming must fit into memory
+
+This is not an issue in 64-bit builds, but in 32-bit builds on some traces the replayer's snapshot code can run out of memory if you try to make trims containing large numbers of packets.
+
+* Tracer temporarily requires ~50 MB of free memory while snapshotting
+This can be a problem in 32-bit processes (such as Team Fortress 2) that are under extreme memory pressure. We'll be fixing this by better splitting up the binary JSON document serialization process.
 
