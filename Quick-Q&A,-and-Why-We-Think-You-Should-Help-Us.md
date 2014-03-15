@@ -2,7 +2,7 @@ We were asked a simple question shortly after vogl's open source release: "why s
 
 ***
 
-The other question we get a lot: "What does vogl do that apitrace can't?" Right now vogl does full-stream tracing/replaying, just like apitrace, but more importantly it can create (while intercepting or replaying) "deep" GL state snapshots which are fully serializable and restorable to brand new GL contexts. State snapshots are a critical feature, because debugging large (typically multi-gigabyte) full-stream traces is awkward at best.
+The other question we get a lot: "What does vogl do that apitrace can't?" Right now vogl does full-stream tracing/replaying, just like apitrace, but more importantly it can create (while intercepting or replaying) "deep" GL state snapshots which are fully serializable and restorable to brand new GL contexts. State snapshots are a critical feature, because debugging large (typically multi-gigabyte) full-stream traces is awkward at best. The concept may seem trivial but trust us, it's very hard to do in practice. The GL state vector is _massive_, and a surprising amount of critical state is not directly reachable via plain API calls (so shadowing during tracing and playback is required).
 
 During replaying the _entire_ reachable state vector (and some things in GL that are not directly reachable, which we shadow) is restored in a way that allows us to continue playing back your app's GL calls as if nothing happened. We feel strongly that a GL debugger built on top of a _non_-restorable state snapshot system can't be fully trusted or tested. A state snapshot system can be used as the springboard, or foundation, of a full debugger. The UI component of vogl's debugger ultimately is just a viewer/editor of state snapshot objects.
 
