@@ -1,4 +1,4 @@
-All debuggers have limitations. Most of the time, you don't really know what they are until they pop up at 3am after debugging something all day. So here's a list of known limitations:
+All debuggers have limitations. Most of the time, you don't really know what they are until they pop up at 3am after debugging something all day. So here's a list of known limitations (some we'll fix, some are very low priority at the moment):
 
 * We don't support LD_PRELOAD-style tracing on Optimus setups. 
 
