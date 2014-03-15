@@ -12,4 +12,4 @@
 
 [voglgen tool](https://github.com/ValveSoftware/vogl/wiki/voglgen-tool)
 
-[Various Raw Notes on JSON, the common lib, trace packets, C++ stuff](https://github.com/ValveSoftware/vogl/wiki/Raw-Notes-on-JSON,-voglcommon-library,-trace-packets,-history-of-code,-C---stuff)
+[Various Raw Notes on JSON, the core libs, trace packets, C++ stuff](https://github.com/ValveSoftware/vogl/wiki/Raw-Notes-on-JSON,-voglcommon-library,-trace-packets,-history-of-code,-C---stuff)
