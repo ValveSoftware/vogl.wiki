@@ -133,3 +133,7 @@ This is not an issue in 64-bit builds, but in 32-bit builds on some traces the r
 * Tracer temporarily requires ~50 MB of free memory while snapshotting
 
 This can be a problem in 32-bit processes (such as Team Fortress 2) that are under extreme memory pressure. We'll be fixing this by better splitting up the binary JSON document serialization process.
+
+* Default framebuffer snapshot problems on AMD
+
+The default framebuffer snapshot code was developed on NVidia and works fine there, but we're having some issues snapshotting the depth/stencil backbuffer on AMD. Sorry - we're looking into it. 
