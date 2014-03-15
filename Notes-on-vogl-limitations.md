@@ -6,6 +6,8 @@ I would like to support it, but honestly it's challenging enough to do this on v
 
 We do support manually loading our tracer (libvogltrace32/64.so) on Optimus, but it's not something I've had the time to test much. To do this, manually load libvogltrace and dlsym() the gliGetProcAddressRAD()function (to be renamed to voglGetProcAddress()).
 
+If you purposely want to make our tracer crash, then just go through the painful install process to get a bleeding edge Optimus distro setup and give it a spin!
+
 * Can't take state snapshots during tracing or replaying while any buffers are currently mapped. 
 
 This is typically not a problem because almost all apps just map a buffer, poke around inside the mapped region (reading and/or writing with the CPU), then unmap and move on.
