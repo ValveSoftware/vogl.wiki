@@ -97,7 +97,9 @@ Some of the newer GL debug related funcs aren't in the whitelist yet, I'll be ad
 You'll get warnings if you call GetProcAddress() on GL/GLX functions that are not in the whitelist. This is typically harmless, most apps use GL extension libraries that retrieve the addresses of hundreds to thousands of GL funcs they never actually call.
 
 * Replayer always renders to a window
+
 This causes problems with our regression test. If your desktop resolution is limited to (say for example) 1024x768, but the trace wants a 1600x1200 window, it'll play back OK except the default framebuffer's backbuffer will not be fully retrievable. This causes problems for things like the regression test, which want to read the backbuffer's full contents and compute a CRC. I'm guessing pbuffers will solve this.
 
 * Tracing on driver X and playing back (or snapshotting) on driver Y is not well tested
+
 There are probably dragons here. We're testing this more often now that we have a regression test, but this scenario can be challenging. We have successfully played back a number of titles on AMD that were recorded on NVidia, for example. (But some diverge for obvious reasons, like Doom3 which uses a number of NVidia extensions missing on AMD.)
