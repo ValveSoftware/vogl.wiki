@@ -1,5 +1,13 @@
 All debuggers have limitations. Most of the time, you don't really know what they are until they pop up at 3am after debugging something all day. So here's a list of known limitations (some we'll fix, some are very low priority or just not worth it):
 
+* Right now vogl is only a tracing/snapshotting framework and toolset - the UI is a total work in progress.
+
+The entire UI is still very, very new. The texture, renderbuffer, and default framebuffer viewer in particular is very basic. It has little support for viewing traces that have multiple contexts. There are dragons in there on top of dragons.
+
+So if you are expecting something really slick like PIX then you're in for a bit of a wait. But we're confident the foundation and general approach we're using to build the debugger is reasonably solid and has legs.
+
+Peter Lohrmann is working on bootstrapping the UI. We're currently using it to help us debug the debugger itself (which is progress of sorts), but there's a bunch of work left before you could use it to debug a title with it.
+
 * We don't support LD_PRELOAD-style tracing on Optimus setups. 
 
 We would like to support it, but honestly it's challenging enough to do this on vanilla desktop stacks. Once you throw 2 drivers in there all bets are off with all the tracers I've tried. Any help in this area would be great.
@@ -7,14 +15,6 @@ We would like to support it, but honestly it's challenging enough to do this on 
 We do support manually loading our tracer (libvogltrace32/64.so) on Optimus, but it's not something we've had the time to test much. To do this, manually load libvogltrace and dlsym() the gliGetProcAddressRAD()function (to be renamed to voglGetProcAddress()).
 
 If you _purposely_ want to make libvogltrace (or apitrace's tracer) crash, then just go through the painful install process to get a bleeding edge Optimus distro setup and give it a spin.
-
-* Right now vogl is only a tracing/snapshotting framework and toolset - the UI is a total work in progress.
-
-The entire UI is still very, very new. The texture, renderbuffer, and default framebuffer viewer in particular is very basic. It has little support for viewing traces that have multiple contexts. There are dragons in there on top of dragons.
-
-So if you are expecting something really slick like PIX then you're in for a bit of a wait. But we're confident the foundation and general approach we're using to build the debugger is reasonably solid and has legs.
-
-Peter Lohrmann is working on improving the UI. We're currently using it to help us debug the debugger itself (which is progress of sorts), but there's a bunch of work left before you could use it to debug a title with it.
 
 * Can't take state snapshots during tracing or replaying while any buffers are currently mapped. 
 
