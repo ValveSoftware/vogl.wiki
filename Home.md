@@ -4,7 +4,7 @@
 
 [Notes on vogl limitations](https://github.com/ValveSoftware/vogl/wiki/Notes-on-vogl-limitations)
 
-[Change Summary](https://github.com/ValveSoftware/vogl/wiki/Changelist-Summary)
+[Change Notes](https://github.com/ValveSoftware/vogl/wiki/Change-Notes)
 
 [Current GL Compatibility](https://github.com/ValveSoftware/vogl/wiki/Current-GL-Compatibility)
 
