@@ -13,7 +13,7 @@ I've got a lot of C/C++ utility routines that either give access to, or help wit
 
 * Take a GL enum (pname) and convert it to a string, optionally given a function or category hint (because GL_NO_ERROR, GL_NONE, and GL_ZERO are both 0 for example)
 * Take a GL enum string and convert it to a value
-* Given a pname (a GL enum), retrieve the # of parameter array elements associated with the enum (this table was originally from apitrace, then I heavily fixed it, still ongoing)
+* Given a pname (a GL enum), retrieve the # of parameter array elements associated with the enum (this table was originally from apitrace, then I heavily tweaked/fixed it, still ongoing)
 * I have various arrays and helpers with info about every GL/GLX function: return value type/namespace, param type/namespace, whether or not the NVidia driver exported the func (or if you must get it via GetProcAddress), etc.
 * There are around 125 GL types ("ctypes"), I have helpers that can give you their names, whether or not they are pointers, whether or not they are unsigned/signed/float/etc.
 * Lots of helpers to determine the array sizes of GL textures, images, etc.
