@@ -1,6 +1,6 @@
 All debuggers have limitations. Most of the time, you don't really know what they are until they pop up at 3am. So here's a list of known limitations (some we'll fix, some are very low priority or just not worth it):
 
-* Right now vogl is only a tracing/snapshotting framework and toolset - the UI is a total work in progress.
+* Right now vogl is only a GL v1-v3.3. core/compat profile tracing/snapshotting framework and toolset, and the UI is a total work in progress.
 
 The entire UI is still very, very new. The texture, renderbuffer, and default framebuffer viewer in particular is very basic. It has little support for viewing traces that have multiple contexts. There are dragons in there on top of dragons.
 
