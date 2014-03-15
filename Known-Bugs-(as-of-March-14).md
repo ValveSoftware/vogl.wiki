@@ -7,3 +7,7 @@ I've corrected these issues internally - still testing them and will push the fi
 Also, genned but never used display lists are now properly serialized/deserialized.
 
 - Just started testing the new GL code written over the previous few weeks on AMD for the first time - fixing the inevitable problems.
+
+- Fixing core profile issues on g-truc samples (that somehow only cause issues on AMD only)
+- Getting our regression test working on AMD (several fixes incoming), fixes for g-truc sample snapshotting on AMD
+
