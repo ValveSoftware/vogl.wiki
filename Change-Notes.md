@@ -28,7 +28,7 @@ This test doesn't work on AMD when I run it directly either. I've started the ba
 
 - Couple fixes for g-truc sample snapshotting on AMD
 
-- Replayer's simple function handler now doesn't core dump when the packet calls a missing GL function (typically these are extensions present on one driver but not another - happens with Doom3 when traced on NV but played back on AMD).
+- Replayer's function handler now doesn't horribly die when the packet calls a missing GL function (typically these are extensions present on one driver but not another - happens with Doom3 when traced on NV but played back on AMD).
 
 ***
 
