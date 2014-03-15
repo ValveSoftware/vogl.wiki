@@ -1,6 +1,6 @@
 _Note: This is a historical document compiled from several emails with some useful info, written by RG for internal consumption back when vogl didn't have a name yet. Substitute "gli" for all instances of "vogl":_
 
-## JSON Support
+### JSON Support
 
 I've put a lot of effort into supporting JSON in this project. Feel free to poke around them as the data that lives there is all the trace data that the replayer and GL state restorer use during replay (i.e. nothing is hidden and it's a lossless conversion to JSON). 
 
