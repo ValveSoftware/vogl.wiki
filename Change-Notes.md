@@ -32,7 +32,7 @@ This test doesn't work on AMD when I run it directly either.
 
 ***
 
-**Summary of Changes Since Steam Dev Days and Before Going Public**
+**Summary of Major Changes Since Steam Dev Days and Before Going Public:**
 
 We made a lot of progress behind the scenes since Steam Dev Days. This note covers the non-UI aspects of the project:
 
