@@ -136,7 +136,7 @@ Optionally, the first line of this file can specify the # of frames to capture (
 
 *** 
 
-**To search a trace for all instances of GL_DIFFUSE in any parameter:**
+**To search a trace for all instances of GL_DIFFUSE in any parameter or parameter array:**
 
 ```voglreplay --find trace -find_param GL_DIFFUSE```
 
