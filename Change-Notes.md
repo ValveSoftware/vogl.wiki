@@ -30,7 +30,9 @@ This test doesn't work on AMD when I run it directly either.
 
 - Replayer's simple function handler now doesn't core dump when the packet calls a missing GL function (typically these are extensions present on one driver but not another - happens with Doom3 when traced on NV but played back on AMD).
 
-**General Summary of Changes Since Steam Dev Days and Before Going Public**
+***
+
+**Summary of Changes Since Steam Dev Days and Before Going Public**
 
 We made a lot of progress behind the scenes since Steam Dev Days. This note covers the non-UI aspects of the project:
 
