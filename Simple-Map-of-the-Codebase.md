@@ -1,5 +1,9 @@
 This partial map currently only covers the most important replayer and tracer related libs/tools:
 
+- GL/GLX spec files under the "glspec" directory
+
+We have a pretty complete database of GL/GLX/etc. function/parameter/namespace/type/pointer size/enum information, currently up to GL v4.0. It was bootstrapped from every known source we could get our hands on: Web scraped from opengl.org and the GL specs using a Python script, custom parsers for apitrace's glapi.py and the original GL/GLX spec/enum files, and we've dumped actual public driver symbol exports into the database.
+
 - voglcore library
 
 Types, basic containers (vector, map/set, skip list, fixed/dynamic strings, etc.), file utils, posix regex, heap allocation, atomics/threading helpers, compression, textual/binary JSON, DXTc compression, KTX texture helpers, command line parsing, etc.
@@ -44,9 +48,7 @@ Ancient test program used to help test the tracer while it was being bootstrappe
 
 Command line tool used to resolve symbols by the tracer's backtrace code.
 
-- GL/GLX spec files under the "glspec" directory
 
-We have a pretty complete database of GL/GLX/etc. function/parameter/namespace/type/pointer size/enum information, currently up to GL v4.0. It was bootstrapped from every known source we could get our hands on: Web scraped from opengl.org and the GL specs using a Python script, custom parsers for apitrace's glapi.py and the original GL/GLX spec/enum files, and we've dumped actual public driver symbol exports into the database.
 
 
 
