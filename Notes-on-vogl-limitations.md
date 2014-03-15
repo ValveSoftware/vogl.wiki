@@ -59,7 +59,7 @@ We may switch to apitrace-style multiple windows, or maybe pbuffers, to work aro
 
 * Can't snapshot inside of glBegin/glEnd regions.
 
-We didn't think it was worth the extra complexity to be able to snapshot/restore incomplete glBegin sequence, so either snapshot right before or right after the region. (Hey, at least we support snapshotting apps that use glBegin at all!)
+We didn't think it was worth the extra complexity to be able to snapshot/restore within glBegin/glEnd sequences, so either snapshot right before or right after the region. (Hey, at least we support snapshotting apps that use glBegin at all!)
 
 * Display list limitations
 
