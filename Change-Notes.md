@@ -24,7 +24,7 @@ This test doesn't work on AMD when I run it directly either.
 
 - Got our regression test suite to work on AMD (several fixes incoming)
 
-- Adding darwinia traces to the regression test, so we get some coverage of display list replaying and snapshotting.
+- Adding darwinia traces to the regression test, so we get some coverage of display list replaying and snapshotting. I'll be adding more game traces and tests, and we'll hopefully be pushing the regression test itself to github very soon.
 
 - Couple fixes for g-truc sample snapshotting on AMD
 
