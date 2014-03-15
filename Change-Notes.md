@@ -34,7 +34,7 @@ This test doesn't work on AMD when I run it directly either.
 
 **Summary of Major Changes Since Steam Dev Days and Before Going Public:**
 
-We made a lot of progress behind the scenes since Steam Dev Days. This note covers the non-UI aspects of the project:
+These notes cover the non-UI aspects of the project:
 
 - We've now got the beginnings of a tracer/replayer correctness and smoke test process, currently under bin_richg. The test currently plays back a bunch of prerecorded apitraces using glretrace, traces this with our tracer, replays, the trims and replays again. Backbuffer CRC's (or per-component checksums with a comparison threshold for titles using MSAA) are checked all throughout the process to ensure everything went as expected. 
 
