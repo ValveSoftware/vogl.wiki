@@ -20,7 +20,7 @@ Example usage:
 trace.sh ~/dev/vogl_build/bin/glxspheres32
 ```
 
-If this works libvogltrace will wait for a keypress very early during initialization and then start full-stream tracing to "trace.bin".
+If this works libvogltrace will wait for a keypress very early during initialization and then start full-stream tracing to "trace.bin". While the tracer is waiting you can attach gdb to the process if you want to debug the traced app or the tracer. If you fail to get a "waiting for keypress" message then something went wrong.
 
 ***
 
