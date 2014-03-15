@@ -16,11 +16,11 @@ We do support manually loading our tracer (libvogltrace32/64.so) on Optimus, but
 
 If you _purposely_ want to make libvogltrace (or apitrace's tracer) crash, then just go through the painful install process to get a bleeding edge Optimus distro setup and give it a spin.
 
-* Can't take state snapshots during tracing or replaying while any buffers are currently mapped. 
+* Can't take state snapshots during tracing while any buffers are currently mapped. 
 
-This is typically not a problem because almost all apps just map a buffer, poke around inside the mapped region (reading and/or writing with the CPU), then unmap and move on.
+We can during replaying now (while trimming or debugging), just not during tracing. This is typically not a problem because almost all apps just map a buffer, poke around inside the mapped region (reading and/or writing with the CPU), then unmap and move on.
 
-We're currently working on removing this restriction during replaying (which is easy because we fully control all GL contexts during replaying), but reliably removing this limitation during tracing in all scenarios seems challenging.
+Reliably removing this limitation during tracing in all scenarios seems challenging.
 
 * GL 4.x is not supported for full-stream or snapshotting
 
