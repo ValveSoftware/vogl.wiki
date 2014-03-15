@@ -133,5 +133,6 @@ Currently the tracer always uses a glReadPixels() with a set of pixel pack buffe
 This is not an issue in 64-bit builds, but in 32-bit builds on some traces the replayer's snapshot code can run out of memory if you try to make trims containing large numbers of packets.
 
 * Tracer temporarily requires ~50 MB of free memory while snapshotting
+
 This can be a problem in 32-bit processes (such as Team Fortress 2) that are under extreme memory pressure. We'll be fixing this by better splitting up the binary JSON document serialization process.
 
