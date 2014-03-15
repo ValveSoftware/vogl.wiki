@@ -1,4 +1,4 @@
-All debuggers have limitations. Most of the time, you don't really know what they are until they pop up at 3am after debugging something all day. So here's a list of known limitations (some we'll fix, some are very low priority or just not worth it):
+All debuggers have limitations. Most of the time, you don't really know what they are until they pop up at 3am. So here's a list of known limitations (some we'll fix, some are very low priority or just not worth it):
 
 * Right now vogl is only a tracing/snapshotting framework and toolset - the UI is a total work in progress.
 
