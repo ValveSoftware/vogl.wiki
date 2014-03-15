@@ -8,6 +8,10 @@ Here's the bonus content I didn't have time to cover:
 
 http://richg42.blogspot.com/2014/01/vogl-opengl-tracerdebugger-bonus-content.html
 
+Or watch this youtube video of our Steam Dev Days presentation and demo here - fast forward to **33:33**:
+
+http://www.youtube.com/watch?v=45O7WTc6k2Y
+
 Summary:
 - OpenGL v3.3, with a lot of extensions actually used by games, and some API's and most texture target types supported by v4.x
 - Compatibility or core profiles, multiple contexts with sharelists, display lists, client side arrays arrays, glBegin/glEnd, ARB assembly shaders, fixed function pipeline
