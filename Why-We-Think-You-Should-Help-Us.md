@@ -2,7 +2,7 @@ Basically, we're in a titanic battle to tame GL over here and we need your help.
 
 We were asked a simple question shortly after vogl's open source release: "why should I help you?" If you want to see more games on Linux then game developers are going to need much better tools for graphics (and CPU!) debugging. The existing open source tools fill important niches, but in general these tools are not focused or tuned to the needs of game developers.
 
-We need developers and testers, so even if you can't code you can still make a big difference. If you're just learning OpenGL and want something fun to break while messing around between Dota2 or TF2 sessions then go ahead and do it (and then submit a bug report). Or, if you submit a graphics bug on one of our Linux games then be sure to upload a vogl trace somewhere and put the link in the bug report.
+We need developers and testers, so even if you can't code you can still make a big difference. Or, even if you're just learning OpenGL and want something fun to break while messing around between Dota2 or TF2 sessions then go ahead and do it (and then submit a bug report). Or, if you submit a graphics bug on one of our Linux games then be sure to upload a vogl trace somewhere and put the link in the bug report.
 
 ***
 
