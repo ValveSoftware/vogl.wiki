@@ -1,9 +1,13 @@
 _Note: This is a historical document with some useful info, written by RG for internal consumption back when vogl didn't have a name yet. Substitute "gli" for all instances of "vogl":_
 
+## JSON Support
+
 I've put a lot of effort into supporting JSON in this project. Feel free to poke around them as the data that lives there is all the trace data that the replayer and GL state restorer use during replay (i.e. nothing is hidden and it's a lossless conversion to JSON). I spent a few man weeks back in late '11 writing several JSON classes (one was 2-3x faster than the fastest available open source parser, rapidjson). I'm currently using my slower, but more capable set of classes. I spent a ton of time on XML and custom binary XML stuff back in the day at MS on a X360 game, so I'm a big fan of formats like this.
 
 I've historically had some issues with compatibility with JSON tools such as "jq" because my stuff allowed duplicate keys in objects, but I believe I've fixed all of that (and I've added code to detect these cases).
 Note when the serializer gets stuck and can't losslessly encode a double as a JSON double data type it'll resort to encoding the value as a hex string (always beginning with "0x"). Also, when it can't convert what is supposed to be a GLenum back to a string it'll also resort to a hex value.
+
+## glicommon lib
 
 I've got a lot of C/C++ utility routines that either give access to, or help with the following common GL tasks. Much of this lives in the glicommon lib which is used by the tracer and glireplay:
 
@@ -17,9 +21,11 @@ I've got a lot of C/C++ utility routines that either give access to, or help wit
 
 Note the 64-bit replayer can play back traces made in a 32-bit process, and vice versa. Trace pointers are always represented as 64-bit uint's internally.
 
+## gligen tool
+
 The C++ tool "gligen" scans the old official GL spec and enum files and spits out all the .inc files needed by the interceptor and the glicommon lib to get this info. In a minor fit of madness I also hacked up a custom parser for glapi.py (from apitrace) to get key GL function return and parameter namespace info that was unavailable anywhere else. I also use a set of Python scripts that scrape opengl.org for GL API info, which is compiled into a huge XML file which gligen loads. I don't use this XML file to drive my stuff (none of the info in there affects what gets output in the .inc files), but I do cross reference everything in there against everything else to check for correctness. The files which drive gligen currently live in bin/glspec. gligen must be ran from this directory.
 
-- About binary trace packets:
+## Binary trace packets:
 
 libglitrace.so only outputs binary traces. Everything in the the trace file is organized into simple packets, and the packets are always just appended to the end of the file just like it was a network stream. Each packet starts with a simple header containing an ID and the packet's full size. The file format consists of a tiny "start of file" (SOF) header packet. Most importantly, this packet sends down the process's pointer size. Almost all following packets are "GL entrypoint" packets, and the trace should usually be terminated by a final EOF packet. Immediately following this header are 3 glInternalTraceCommandRAD() packets which are currently used for debugging. These guys describe every GL function and data type (ctype) that the tracer knew about. I plan on merging the SOF and these trace command packets into a single packet of some sort soon, which will simplify some code in several places.
 Anyway, after the initial intro packets there is a raw dump of every GL call made by the app. Nothing is filtered, transposed, deleted or expanded (unlike apitrace which uses the trace file more as a flexible instruction stream for its replayer). The trace is a recording of every GL call made by the app. The trace file write is mutexed, so if the app uses multiple contexts on different threads it's possible to see the trace flip flop between threads/contexts. Each GLX/GL entrypoint packet contains:
