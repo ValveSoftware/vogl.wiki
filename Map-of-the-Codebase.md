@@ -6,7 +6,7 @@ Types, basic containers (vector, map/set, skip list, fixed/dynamic strings, etc.
 
 The mipmapped_texture and related classes are targeted for destruction/replacement very soon by devs at LunarG - they are only these for us to make quick progress in the UI. But the KTX texture classes are staying.
 
-voglcore is actually [crunch's](https://code.google.com/p/crunch/) core library, except we've removed almost all of the texture compression code (especially the fancy rate distortion DXTc stuff) and have greatly improved it.
+voglcore was originally [crunch's](https://code.google.com/p/crunch/) core library, except we've focused and refined it for only the stuff vogl needs.
 
 - voglgen command line tool
 
@@ -30,9 +30,11 @@ Swiss army knife-like tool, and staging/testing area. High-level code to do trac
 LD_PRELOAD'able, or manually loadable, GL/GLX tracing SO. We export the same symbols as NVidia's driver. Relies on voglcore, voglcommon (along with backtrace, and libturbojpeg).
 
 - vogltest
+
 Ancient test program used to help test the tracer while it was being bootstrapped, targeted for destruction or dumping into the gltests directory.
 
 - voglsyms
+
 Command line tool used to resolve symbols by the tracer's backtrace code.
 
 
