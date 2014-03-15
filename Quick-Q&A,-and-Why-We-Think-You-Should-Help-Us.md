@@ -1,4 +1,4 @@
-Basically, we're in a titanic battle to tame GL over here and we need your help. vogl in its current form represents approximately one year of effort by a tiny team inside of Valve and it's clear to us that the task is enormous.
+Basically, we're in a titanic battle to tame GL over here and we need your help. vogl in its current form represents approximately one year of effort by a tiny team inside of Valve and we now believe we have enough of a "beachhead" established to grow the team without constantly stepping on each other's toes. We need developers and testers, so even if you can't code you can still make a big difference.
 
 We were asked a simple question shortly after vogl's open source release: "why should I help you on vogl?" Basically, if you want to see more games on Linux then game developers are going to need much better tools for graphics (and CPU!) debugging. The existing open source tools fill important niches, but in general these tools are not tuned or optimized for the needs of game developers.
 ***
