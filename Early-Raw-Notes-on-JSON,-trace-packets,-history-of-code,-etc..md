@@ -1,4 +1,4 @@
-_Note: This is a historical document compiled from several emails with some useful info, written by RG for internal consumption back when vogl didn't have a name yet. Substitute "gli" for all instances of "vogl":_
+_Note: This is a historical document compiled from several emails with some useful info, written for internal consumption back when vogl didn't have a name yet. Substitute "gli" for all instances of "vogl":_
 
 ### JSON Support:
 
