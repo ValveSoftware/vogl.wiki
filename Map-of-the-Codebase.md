@@ -1,10 +1,12 @@
-This map only covers the replayer and tracer:
+This partial map currently only covers the most important replayer and tracer related libs/tools:
 
 - voglcore library
 
 Types, basic containers (vector, map/set, skip list, fixed/dynamic strings, etc.), file utils, posix regex, heap allocation, atomics/threading helpers, compression, JSON/binary JSON documents, DXTc compression, KTX texture helpers, command line parsing, etc.
 
 The mipmapped_texture and related classes are targeted for destruction/replacement very soon by devs at LunarG - they are only these for us to make quick progress in the UI. But the KTX texture classes are staying.
+
+voglcore is actually [crunch's](https://code.google.com/p/crunch/) core library, except we've removed almost all of the texture compression code (especially the fancy rate distortion DXTc stuff) and have greatly improved it.
 
 - voglgen command line tool
 
@@ -22,6 +24,18 @@ Lots of GL/GLX utility functions, entrypoint and parameter description tables, c
 - voglreplay
 
 Swiss army knife-like tool, and staging/testing area. High-level code to do trace manipulation, output trace statistics, etc. lives here. The intention is to refactor large parts of this tool into reusable classes as features stabilize. We don't care how clean the code is up here or whether it's C or C++, it's just a staging area for eventual refactoring as we converge on working solutions, interesting features, etc.
+
+- vogltrace
+
+LD_PRELOAD'able, or manually loadable, GL/GLX tracing SO. We export the same symbols as NVidia's driver. Relies on voglcore, voglcommon (along with backtrace, and libturbojpeg).
+
+- vogltest
+Ancient test program used to help test the tracer while it was being bootstrapped, targeted for destruction or dumping into the gltests directory.
+
+- voglsyms
+Command line tool used to resolve symbols by the tracer's backtrace code.
+
+
 
 
 
