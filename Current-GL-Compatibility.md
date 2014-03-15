@@ -4,7 +4,7 @@ First, if you haven't seen our dev days presentation on vogl then go here and sk
 
 http://media.steampowered.com/apps/steamdevdays/slides/movingtoopengl.pdf
 
-Here's the bonus content I didn't have time to cover:
+Here's the bonus content we didn't have time to cover:
 
 http://richg42.blogspot.com/2014/01/vogl-opengl-tracerdebugger-bonus-content.html
 
