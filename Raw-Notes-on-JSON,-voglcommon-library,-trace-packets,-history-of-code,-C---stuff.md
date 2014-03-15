@@ -2,7 +2,7 @@ _Note: This is a historical document with some useful info, written by RG for in
 
 ## JSON Support
 
-I've put a lot of effort into supporting JSON in this project. Feel free to poke around them as the data that lives there is all the trace data that the replayer and GL state restorer use during replay (i.e. nothing is hidden and it's a lossless conversion to JSON). I spent a few man weeks back in late '11 writing several JSON classes. I'm currently using my slower, but more capable set of classes. I spent a ton of time on XML and custom binary XML stuff back in the day at MS on a X360 game, so I'm a big fan of formats like this.
+I've put a lot of effort into supporting JSON in this project. Feel free to poke around them as the data that lives there is all the trace data that the replayer and GL state restorer use during replay (i.e. nothing is hidden and it's a lossless conversion to JSON). I spent a few man weeks back in late '11 writing several JSON classes. I'm currently using my slower, but more capable set of classes. 
 
 I've historically had some issues with compatibility with JSON tools such as "jq" because my stuff allowed duplicate keys in objects, but I believe I've fixed all of that (and I've added code to detect these cases).
 Note when the serializer gets stuck and can't losslessly encode a double as a JSON double data type it'll resort to encoding the value as a hex string (always beginning with "0x"). Also, when it can't convert what is supposed to be a GLenum back to a string it'll also resort to a hex value.
