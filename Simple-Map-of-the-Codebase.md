@@ -2,7 +2,7 @@ This partial map currently only covers the most important replayer and tracer re
 
 - voglcore library
 
-Types, basic containers (vector, map/set, skip list, fixed/dynamic strings, etc.), file utils, posix regex, heap allocation, atomics/threading helpers, compression, JSON/binary JSON documents, DXTc compression, KTX texture helpers, command line parsing, etc.
+Types, basic containers (vector, map/set, skip list, fixed/dynamic strings, etc.), file utils, posix regex, heap allocation, atomics/threading helpers, compression, textual/binary JSON, DXTc compression, KTX texture helpers, command line parsing, etc.
 
 The mipmapped_texture and related classes are targeted for destruction/replacement very soon by devs at LunarG - they are only these for us to make quick progress in the UI. But the KTX texture classes are staying.
 
