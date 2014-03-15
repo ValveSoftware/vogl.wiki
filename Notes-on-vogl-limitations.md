@@ -1,4 +1,4 @@
-All debuggers have limitations. Most of the time, you don't really know what they are until they pop up at 3am after debugging something all day. So here's a list of known limitations (some we'll fix, some are very low priority at the moment):
+All debuggers have limitations. Most of the time, you don't really know what they are until they pop up at 3am after debugging something all day. So here's a list of known limitations (some we'll fix, some are very low priority or just not worth it):
 
 * We don't support LD_PRELOAD-style tracing on Optimus setups. 
 
@@ -123,3 +123,8 @@ This causes problems with our regression test. If your desktop resolution is lim
 * Tracing on driver X and playing back (or snapshotting) on driver Y is not well tested
 
 There are probably dragons here. We're testing this more often now that we have a regression test, but this scenario can be challenging. We have successfully played back a number of titles on AMD that were recorded on NVidia, for example. (But some diverge for obvious reasons, like Doom3 which uses a number of NVidia extensions missing on AMD.)
+
+* If the traced app crashes, or exits without destroying its contexts, the tracer can't save the last ~2 screen captures when using --vogl_dump_jpeg_screenshots or --vogl_dump_png_screenshots
+
+Currently the tracer always uses a glReadPixels() with a set of pixel pack buffers to avoid stalling the pipeline when screen capturing is enabled. We couldn't find a reliable way of retrieving the final few frames when the app crashes, or when it failed to destroy its contexts on exit. It seemed cleaner to just not write the final few screenshots vs. risking core dumping the app as we attempt to make GL calls to retrieve the final few frames. We'll eventually add a mode that always does synchronous glReadPixels() if this is important.
+
