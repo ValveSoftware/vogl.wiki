@@ -1,6 +1,6 @@
 **3/14/14: Should be pushed to github tonight or tomorrow latest:**
 
-- All changes to get Steam 10ft UI tracing/replaying are in. I've only just begun testing Steam 10ft with vogl, there could be other problems although I think full-stream is OK. Snapshotting 10ft is next.
+- All changes needed to get the Steam 10ft UI tracing/replaying are in. I've only just begun testing Steam 10ft with vogl, there could be other problems although I think full-stream is OK. Snapshotting 10ft is next.
 
 PBO's used on various texture API's are now supported (both PIXEL_PACK and PIXEL_UNPACK buffers).
 
