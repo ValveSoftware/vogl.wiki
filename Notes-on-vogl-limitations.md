@@ -8,6 +8,14 @@ We do support manually loading our tracer (libvogltrace32/64.so) on Optimus, but
 
 If you _purposely_ want to make libvogltrace (or apitrace's tracer) crash, then just go through the painful install process to get a bleeding edge Optimus distro setup and give it a spin.
 
+* Right now vogl is only a tracing/snapshotting framework and toolset - the UI is a total work in progress.
+
+The entire UI is still very, very new. The texture, renderbuffer, and default framebuffer viewer in particular is very basic. It has little support for viewing traces that have multiple contexts. There are dragons in there on top of dragons.
+
+So if you are expecting something really slick like PIX then you're in for a bit of a wait. But we're confident the foundation and general approach we're using to build the debugger is reasonably solid and has legs.
+
+Peter Lohrmann is working on improving the UI. We're currently using it to help us debug the debugger itself (which is progress of sorts), but there's a bunch of work left before you could use it to debug a title with it.
+
 * Can't take state snapshots during tracing or replaying while any buffers are currently mapped. 
 
 This is typically not a problem because almost all apps just map a buffer, poke around inside the mapped region (reading and/or writing with the CPU), then unmap and move on.
@@ -75,12 +83,6 @@ The replayer does support unflushed traces (with no trace archive at the end), b
 
 Also, not properly tearing down your contexts before exiting actually makes it very difficult for us to fully flush any in-progress asynchronous PBO readbacks (used for real-time JPEG capturing).
 
-* UI limitations
-
-The entire UI is still very, very new. The texture, renderbuffer, and default framebuffer viewer in particular is very basic. It has little support for viewing traces that have multiple contexts.
-
-Peter Lohrmann is working on improving the UI. We're currently using it to help us debug the debugger itself, which is progress, but there's a bunch of work left before I would try using it to debug a title with it.
-
 * Driver compat
 
 We've tested the most on NVidia, a moderate amount on AMD, and (unfortunately) very little on Intel's open source driver so far. (Not purposely - it's just a time limitation.) We mostly ping-pong between NVidia and AMD as driver bugs pop up and we wait for the vendor to provide us with fixes. A developer at LunarG is now helping us get vogl working on Intel's open source driver.
@@ -131,4 +133,3 @@ This is not an issue in 64-bit builds, but in 32-bit builds on some traces the r
 * Tracer temporarily requires ~50 MB of free memory while snapshotting
 
 This can be a problem in 32-bit processes (such as Team Fortress 2) that are under extreme memory pressure. We'll be fixing this by better splitting up the binary JSON document serialization process.
-
