@@ -16,7 +16,7 @@ We're currently working on removing this restriction during replaying (which is 
 
 * GL 4.x is not supported for full-stream or snapshotting
 
-There's a lot of GL 4.x stuff that will work, but it's not been a priority to support the latest bleeding edge stuff. Almost all shipped GL products I'm seeing only use GL 3.x, at best. Interestingly, the biggest/most ported releases tend to use a very conservative set of GL v2/v3.
+There's a lot of GL 4.x stuff that will work, but it's not been a priority to support the latest bleeding edge stuff. Almost all shipped GL products we're seeing only use GL 3.x, at best. Interestingly, the biggest/most ported releases tend to use a very conservative set of GL v2/v3.
 
 Cubemap arrays not supported for snapshotting yet (but are OK for full-stream)
 Here's the list of texture types we can snapshot: 1D, 2D, RECTANGLE, CUBE_MAP, 1D_ARRAY, 2D_ARRAY, 3D, 2D_MULTISAMPLE, and 2D_MULTISAMPLE_ARRAY. Incomplete textures are OK, but you'll get a warning if you haven't properly set GL_TEXTURE_MAX_LEVEL (which you most definitely should always do because not doing so is unreliable in practice).
@@ -114,7 +114,7 @@ You'll get warnings if you call GetProcAddress() on GL/GLX functions that are no
 
 * Replayer always renders to a window
 
-If your desktop resolution is limited to (say for example) 1024x768, but the trace wants a 1600x1200 window, it'll play back OK except the default framebuffer's backbuffer will not be fully retrievable. This causes problems for things like the regression test, which want to read the backbuffer's full contents and compute a CRC. I'm guessing pbuffers will solve this.
+If your desktop resolution is limited to (say for example) 1024x768, but the trace wants a 1600x1200 window, it'll play back OK except the default framebuffer's backbuffer will not be fully retrievable. This causes problems for things like the regression test, which want to read the backbuffer's full contents and compute a CRC. We're guessing pbuffers will solve this.
 
 * Tracing on driver X and playing back (or snapshotting) on driver Y is not well tested
 
