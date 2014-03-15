@@ -102,6 +102,8 @@ voglreplay32 newtrace.bin --trim_file trimmed.bin --trim_len 2 --trim_frame 10
 voglreplay32 trimmed.bin --endless
 ```
 
+Feel free to edit JSON traces (and the loose files they refer to) as they are played back endlessly and see the results in semi-real time. Right now, if you introduce an error (like a compile or program link failure) the replayer will stop (we would like to flesh this feature out eventually).
+
 ***
 
 **To play back a trace in basic "interactive" mode:**
