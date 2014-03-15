@@ -158,6 +158,6 @@ There are many more --find options, see the help text for info. You can also jus
 
 ***
 
-**How to detect if libvogltrace is present:**
+**How to detect if libvogltrace is tracing your app:**
 
 See if you can successfully dlsym() ```gliGetProcAddressRAD```.
