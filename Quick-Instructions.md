@@ -22,7 +22,7 @@ trace.sh ~/dev/vogl_build/bin/glxspheres32
 
 If this works libvogltrace will wait for a keypress very early during initialization and then start full-stream tracing to "trace.bin". While the tracer is waiting you can attach gdb to the process if you want to debug the traced app or the tracer. If you fail to get a "waiting for keypress" message then something went wrong. The ```LD_DEBUG``` environment variable can be useful when debugging LD_PRELOAD problems.
 
-If for some reason LD_PRELOAD isn't your thing then go ahead and manually load libvogltrace32/64.so into your app and use dlsym() on the ```gliGetProcAddressRAD``` exported function. (Or you can just call  ```glXGetProcAddress()```, but that won't work on Optimus. BTW, we don't officially support Optimus.)
+If for some reason LD_PRELOAD isn't your thing then go ahead and manually load libvogltrace32/64.so into your app and use dlsym() on the ```gliGetProcAddressRAD``` exported function. (Or you can just call  ```glXGetProcAddress()```, but I don't think that will work on Optimus. BTW, we don't officially support Optimus.)
 
 ***
 
