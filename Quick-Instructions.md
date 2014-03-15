@@ -26,6 +26,12 @@ If for some reason LD_PRELOAD isn't your thing then go ahead and manually load l
 
 ***
 
+**How to detect if libvogltrace is present:**
+
+See if you can successfully dlsym() ```gliGetProcAddressRAD```.
+
+***
+
 **Basic replay of a trace:**
 
 ```code
