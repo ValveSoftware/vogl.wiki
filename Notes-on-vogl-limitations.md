@@ -97,7 +97,7 @@ Note program binaries are usually *extremely* fragile, so traces containing prog
 
 * Can't take a snapshot while tracing if other threads have contexts current
 
-We take the snapshot immediately after the next glXSwapBuffers() call. The tracer will attempt to make each context current on the same thread that calls glXSwapBuffer()'s so it can take a snapshot, but it won't be able to do this if the app has any helper contexts current on the other thread(s). So don't leave your helper contexts current across swaps if you want to take a snapshot. (We couldn't think of a reliable/robust way around this limitation.) 
+We take the snapshot immediately after the next glXSwapBuffers() call. The tracer will attempt to make each context current on the same thread that calls glXSwapBuffers() so it can take a snapshot, but it won't be able to do this if the app has any helper contexts current on the other thread(s). So don't leave your helper contexts current across swaps if you want to take a snapshot. (We couldn't think of a reliable/robust way around this limitation.) 
 
 To snapshot during tracing, write a file named "__trigger_capture__" to the app's current directory and the tracer will immediately take a snapshot. You can take as many snapshots as you want while tracing. (Of course, you can't have specified "--vogl_tracefile X" on your command line, which would have put the tracer into full-stream mode.) I'll better document this within a day or so, for now just search the code in vogl_intercept.cpp.
 
