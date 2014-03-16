@@ -6,7 +6,7 @@ We need developers and testers, so even if you can't code you can still make a b
 
 ***
 
-The other question we get a lot: "What does vogl do that apitrace can't?" ([apitrace](https://github.com/apitrace/apitrace) is a open source full-stream GL tracer/replayer that is pretty much the only alternative to vogl on Linux.) Right now vogl does full-stream tracing/replaying, just like apitrace, but more importantly it can create while intercepting or replaying "deep" GL state snapshots which are fully serializable and restorable to brand new GL contexts. 
+The other question we get a lot: "What does vogl do that apitrace can't?" ([apitrace](https://github.com/apitrace/apitrace) is a open source full-stream GL tracer/replayer that is pretty much the only alternative to vogl on Linux.) Right now vogl does full-stream tracing/replaying, just like apitrace, but more importantly it can create "deep" GL state snapshots which are fully serializable and restorable to brand new GL contexts. It can create state snapshots while intercepting a game, or while replaying a trace, and the exact same code is used to do both.
 
 The ability to create and restore state snapshots is a critical feature, because debugging large full-stream traces is awkward at best. Some game bugs we've worked on could only reproduced after several _minutes_ of actual gameplay, which resulted in impractically large 10+ gigabyte apitraces containing thousands of frames worth of GL calls. apitrace's cannot "trim" these traces down in size - they always must be placed back from the very beginning each time you want to inspect the state at any place in the trace.
 
