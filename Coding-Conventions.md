@@ -1,4 +1,4 @@
-We've not been following any hard rules. Tabs=4 spaces. Ultimately, the code either works, is debuggable, readable, and maintainable -- or it's not. After working, code debuggability is probably one of the most important properties because that's what we wind up spending most of our time doing overall.
+We've not been following any hard rules, but we've evolved some patterns and heuristics over time. Tabs=4 spaces. Ultimately, the code either works, is debuggable, readable, and maintainable -- or it's not. After working, code debuggability is probably one of the most important properties because that's what we wind up spending most of our time doing overall.
 
 We don't care what the source mechanically looks like because we use [ClangFormat](http://clang.llvm.org/docs/ClangFormat.html) to mass-reformat all source code, using this [config file](https://github.com/ValveSoftware/vogl/blob/master/.clang-format). All of our source has been passed through this tool. So feel free to reformat the code to suite your tastes, just be sure to reformat it back to our config before pushing. 
 
