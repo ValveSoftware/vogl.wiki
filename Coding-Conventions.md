@@ -4,7 +4,9 @@
 
 * We use both C and C++03, currently compiled with clang v3.3 or gcc v4.8. clang is our primary compiler. The tracer is mostly C with some C++ helper classes, the replayer is mostly C++, and the UI is completely C++. We avoid, as much as practical, the more extreme aspects of C++, such as abuse of multiple inheritance, template metaprogramming, mixins/policies, and the most bleeding edge developments in C++11. However, we are not afraid of templates at all when they add a significant amount of value, such as with custom containers, or when they can be leveraged to massively reduce code bloat. 
 
-* The tracer, replayer, or code in the voglcore and voglcommon libraries should _never_ directly call plain operator new/delete, or malloc/free, etc. Use vogl_new and vogl_malloc instead (use Find in Files for example patterns). The UI currently uses operator new but this may change once we wrap out heads around the specific needs of Qt. The tracer is a particularly unique case: in 32-bit processes it's under a huge amount of memory pressure in some games (like TF2). So be careful, even a temporary 10MB allocation can kill the traced processed.
+* The tracer, replayer, or code in the voglcore and voglcommon libraries should _never_ directly call plain operator new/delete, or malloc/free, etc. Use vogl_new and vogl_malloc instead (use Find in Files for example patterns). The UI currently uses operator new but this may change once we wrap out heads around the specific needs of Qt. The tracer is a particularly unique case: in 32-bit processes it's under a huge amount of memory pressure in some games (like TF2). So be careful, even a temporary 10MB allocation can kill the traced process.
+
+* The tracer should NEVER crash the traced process, unless the GL call being issued would also always crash the driver.
 
 * Use VOGL_ASSERT, etc. for assertions, and the other helpers in voglcore for console output, etc.
 
