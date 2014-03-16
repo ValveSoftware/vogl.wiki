@@ -12,4 +12,6 @@ We don't use stuff like Boost, but Loki is in there to help us debug GL type iss
 
 Some of us are slightly allergic to Python/Perl/etc. scripting. We usually find the scripts to be undebuggable enough to not be worth whatever time savings or productivity enhancements scripting languages can bring to the table. We are C/C++ programmers at heart, so we would rather write our "scripts" in those languages because we have good tools, class libraries, and solid debuggers for C/C++. Also, the runtime dependencies sometimes just cause more trouble than it's worth.
 
+We've been doing this as a exclusively Linux project in order to make fast progress, but porting to OSX and Windows is inevitable. Our primary platform will always be Linux.
+
 Synchronously check for GL errors after more or less every GL call (try to follow the existing GL error checking patterns used in nearby parts of the codebase). Do not modify or diverge the traced app's GL state or usage patterns (including GL errors!) unless you know EXACTLY why doing so is important. The replayer has similar requirements - the general rule is always play back the app's GL calls exactly as they were issued by the original traced process, even glGet's. 
