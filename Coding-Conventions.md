@@ -10,7 +10,7 @@
 
 * We don't use stuff like Boost, but Loki is in there to help us debug GL type issues using its excellent typetraits classes. Don't use STL containers, or anything that could be impacted by the current locale setting (especially in the tracer!). Use our stuff in voglcore, or roll your own code instead whenever possible.
 
-* Do not use C++ exceptions, they are evil.
+* C++ exceptions are _evil_ -- do not use them.
 
 * Some of us are slightly allergic to Python/Perl/etc. scripting. We usually find the scripts to be undebuggable enough to not be worth whatever time savings or productivity enhancements scripting languages can bring to the table. We are C/C++ programmers at heart, so we would rather write our "scripts" in those languages because we have good tools, class libraries, and solid debuggers for C/C++. Also, the runtime dependencies sometimes just cause more trouble than it's worth.
 
