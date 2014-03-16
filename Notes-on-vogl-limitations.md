@@ -126,7 +126,7 @@ There are probably dragons here. We're testing this more often now that we have 
 
 Currently the tracer always uses a glReadPixels() with a set of pixel pack buffers to avoid stalling the pipeline when screen capturing is enabled. We couldn't find a reliable way of retrieving the final few frames when the app crashes, or when it failed to destroy its contexts on exit. It seemed cleaner to just not write the final few screenshots vs. risking core dumping the app as we attempt to make GL calls to retrieve the final few frames. We'll eventually add a mode that always does synchronous glReadPixels() if this is important.
 
-* All trace packets during trimming must fit into memory
+* All trace packets during trimming must currently fit into memory
 
 This is not an issue in 64-bit builds, but in 32-bit builds on some traces the replayer's snapshot code can run out of memory if you try to make trims containing large numbers of packets.
 
