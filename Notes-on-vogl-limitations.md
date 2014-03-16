@@ -10,9 +10,9 @@ Peter Lohrmann is working on bootstrapping the UI. We're currently using it to h
 
 * We don't support LD_PRELOAD-style tracing on Optimus setups. 
 
-We would like to support it, but honestly it's challenging enough to do this on vanilla desktop stacks. Once you throw 2 drivers in there all bets are off with all the tracers I've tried. Any help in this area would be great.
+We do support manually loading our tracer (libvogltrace32/64.so) on Optimus, but it's not something we've had the time to test much. To do this, manually load libvogltrace and dlsym() the gliGetProcAddressRAD() function (to be renamed to voglGetProcAddress()).
 
-We do support manually loading our tracer (libvogltrace32/64.so) on Optimus, but it's not something we've had the time to test much. To do this, manually load libvogltrace and dlsym() the gliGetProcAddressRAD()function (to be renamed to voglGetProcAddress()).
+We would like to support LD_PRELOAD-style tracing on Optimus, but honestly it's challenging enough to do this on vanilla desktop stacks. Once you throw 2 drivers in there all bets are off with all the tracers I've tried. Any help in this area would be great.
 
 * Can't take state snapshots during tracing while any buffers are currently mapped. 
 
