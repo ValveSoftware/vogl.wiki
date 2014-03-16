@@ -1,4 +1,4 @@
-There are no hard rules. Tabs=4 spaces. Ultimately, the code either works, is debuggable, readable, and maintainable -- or it's not.
+We've not been following any hard rules. Tabs=4 spaces. Ultimately, the code either works, is debuggable, readable, and maintainable -- or it's not. After working, code debuggability is probably one of the most important properties because that's what we wind up spending most of our time doing overall.
 
 We don't care what the source mechanically looks like because we use [ClangFormat](http://clang.llvm.org/docs/ClangFormat.html) to mass-reformat all source code, using this [config file](https://github.com/ValveSoftware/vogl/blob/master/.clang-format). All of our source has been passed through this tool. So feel free to reformat the code to suite your tastes, just be sure to reformat it back to our config before pushing. 
 
@@ -6,6 +6,10 @@ We use both C and C++03, currently compiled with clang v3.3 or gcc v4.8. The tra
 
 The tracer, replayer, or code in the voglcore and voglcommon libraries should _never_ directly call plain operator new/delete, or malloc/free, etc. Use vogl_new and vogl_malloc instead (use Find in Files for example patterns). The UI currently uses operator new but this may change once we wrap out heads around the specific needs of Qt. The tracer is a particularly unique case: in 32-bit processes it's under a huge amount of memory pressure in some games (like TF2). So be careful, even a temporary 10MB allocation can kill the traced processed.
 
+Use VOGL_ASSERT, etc. for assertions, and the other helpers in voglcore for console output, etc.
+
 We don't use stuff like Boost, but Loki is in there to help us debug GL type issues using its excellent typetraits classes.
 
 Some of us are slightly allergic to Python/Perl/etc. scripting. We usually find the scripts to be undebuggable enough to not be worth whatever time savings or productivity enhancements scripting languages can bring to the table. We are C/C++ programmers at heart, so we would rather write our "scripts" in those languages because we have good tools, class libraries, and solid debuggers for C/C++. Also, the runtime dependencies sometimes just cause more trouble than it's worth.
+
+Synchronously check for GL errors after more or less every GL call (try to follow the existing GL error checking patterns used in nearby parts of the codebase). Do not modify or diverge the traced app's GL state or usage patterns (including GL errors!) unless you know EXACTLY why doing so is important. The replayer has similar requirements - the general rule is always play back the app's GL calls exactly as they were issued by the original traced process, even glGet's. 
