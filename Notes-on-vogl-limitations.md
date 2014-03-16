@@ -108,7 +108,7 @@ If the tracer encounters a GL/GLX function it knows the replayer won't be able t
 https://github.com/ValveSoftware/vogl/blob/master/glspec/gl_glx_whitelisted_funcs.txt
 https://github.com/ValveSoftware/vogl/blob/master/glspec/gl_glx_simple_replay_funcs.txt
 
-You can still try to replay this trace, but it may diverge or horribly fail. To see a more detailed whitelist, run the "voglgen" tool with the -debug option in the glspec directory.
+You can still try to replay this trace, but it may diverge or horribly fail. To see the full whitelist run the "voglgen" tool with the -debug option in the glspec directory.
 
 Some of the newer GL debug related funcs aren't in the whitelist yet, I'll be adding them in very soon.
 
