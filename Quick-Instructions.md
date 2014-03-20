@@ -127,7 +127,7 @@ Feel free to edit JSON traces (and the loose files they refer to) as they are pl
 
 ```voglreplay32 trace -interactive```
 
-There will be no keyframes so seeking will be slow. (I'll add a wiki on this soon.)
+There will be no keyframes so seeking will be slow. (We'll add a wiki on this soon.)
 
 Hit space to pause, s for slow mode, left/right arrows while paused to seek (ctrl, shift, alt + left/right seek further) - see the voglreplay help text for more keys. The J and T keys will trim at the current trace position.
 
