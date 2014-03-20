@@ -198,7 +198,7 @@ You'll wind up with a potentially large number of PNG files beginning with the "
 cap_GLCTR01263550_glEnd_FR000000_DCTR00000_W0286_H0050_FBO0162_GL_COLOR_ATTACHMENT0_GL_RGBA8_TEX0224.png
 ```
 
-The following info is encoded into each filename:
+The following info is encoded in each filename:
 - GLCTR: GL call counter
 - FR: Frame #
 - DCTR: Frame draw counter
