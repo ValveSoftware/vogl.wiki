@@ -1,14 +1,25 @@
 ***
 
-**Full-stream tracing using libvogltrace32/64.so:**
-
-First, make sure you have libturbojpeg installed to use the tracer SO:
+Before you try tracing anything first make sure you have libturbojpeg installed:
 
 ```code
 sudo apt-get install libturbojpeg:i386 libturbojpeg
 ```
 
-Now make sure you have the right build of vogl. If your app is 32-bit, you need to build the 32-bit version of vogl, etc. You won't get a good error if you mess this up, so use something like objdump, nm, etc. if you're not sure.
+##Tracing using steamlauncher.sh##
+
+    vogl/bin/steamlauncher.sh --gameid vogl/vogl_build/bin/glxspheres32
+    vogl/bin/steamlauncher.sh --gameid vogl/vogl_build/bin/glxspheres64 --amd64
+
+You should now have something like the following in your temp directory:
+
+    /tmp/vogltrace.glxspheres64.2014_01_20-16_19_34.bin
+
+**Tracing by directly using libvogltrace32/64.so:**
+
+This method will be familiar to you if you've used apitrace's tracer (glxtrace.so) before. The major difference is libvogltrace.so doesn't default to always writing a trace file. In order to get a full-stream trace you must specify the "--vogl_tracefile X.bin" option in the VOGL_CMD_LINE environment variable. Alternately, the tracer will try to read its command line options from the ```vogl_cmd_line.txt``` file in the current directory. (Unlike apitrace, our tracer can write single/multi-frame snapshots too. See "Single/multi frame capturing mode during tracing", below.)
+
+First make sure you have the right build of vogl. If your app is 32-bit, you need to build the 32-bit version of vogl, etc. You won't get a good error if you mess this up, so use something like objdump, nm, etc. if you're not sure.
 
 Here's a really simple example bash script that'll trace the specified command line:
 
