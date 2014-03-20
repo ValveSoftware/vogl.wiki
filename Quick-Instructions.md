@@ -8,7 +8,7 @@ sudo apt-get install libturbojpeg:i386 libturbojpeg
 
 Then make sure you have the right build of vogl. If your app is 32-bit, you need to build the 32-bit version of vogl, etc. You won't get a good error if you mess this up, so use something like objdump, nm, etc. if you're not sure.
 
-#Tracing using steamlauncher.sh#
+**Tracing using steamlauncher.sh**
 
     vogl/bin/steamlauncher.sh --gameid vogl/vogl_build/bin/glxspheres32
     vogl/bin/steamlauncher.sh --gameid vogl/vogl_build/bin/glxspheres64 --amd64
