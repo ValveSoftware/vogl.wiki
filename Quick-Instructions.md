@@ -17,7 +17,7 @@ You should now have something like the following in your temp directory:
 
     /tmp/vogltrace.glxspheres64.2014_01_20-16_19_34.bin
 
-**Tracing by directly using libvogltrace32/64.so:**
+**- Tracing by directly using libvogltrace32/64.so:**
 
 This method will be familiar to you if you've used apitrace's tracer (glxtrace.so) before. The major difference is libvogltrace.so doesn't default to always writing a trace file. In order to get a full-stream trace you must specify the "--vogl_tracefile X.bin" option in the VOGL_CMD_LINE environment variable. Alternately, the tracer will try to read its command line options from the ```vogl_cmd_line.txt``` file in the current directory. (Unlike apitrace, our tracer can write single/multi-frame snapshots too. See "Single/multi frame capturing mode during tracing", below.)
 
@@ -45,7 +45,7 @@ The above are low-level details. You can also use the ```bin/steamlauncher.sh```
 
 ***
 
-**Basic replay of a trace:**
+**- Basic replay of a trace:**
 
 ```code
 /home/richg/dev/vogl_build/bin/voglreplay32 trace
@@ -53,7 +53,7 @@ The above are low-level details. You can also use the ```bin/steamlauncher.sh```
 
 ***
 
-**To convert a apitrace .trace file to our trace format:**
+**- To convert a apitrace .trace file to our trace format:**
 
 You basically just trace apitrace's glretrace app in --benchmark mode (so apitrace doesn't do tons of glGetErrors):
 
@@ -65,7 +65,7 @@ You can do single/multi-frame snapshots of glretrace's output too -- it's just a
 
 ***
 
-**To play back a trace with verbose debug output:**
+**- To play back a trace with verbose debug output:**
 
 ```code
 voglreplay --debug --verbose trace
@@ -73,7 +73,7 @@ voglreplay --debug --verbose trace
 
 ***
 
-**Force debug contexts during replaying:**
+**- Force debug contexts during replaying:**
 
 ```code
 voglreplay32 trace --force_debug_context
@@ -81,7 +81,7 @@ voglreplay32 trace --force_debug_context
 
 *** 
 
-**Highest performance playback speed (no glGetErrors(), no divergence checks):**
+**- Highest performance playback speed (no glGetErrors(), no divergence checks):**
 
 ```code
 voglreplay32 trace --benchmark
@@ -89,7 +89,7 @@ voglreplay32 trace --benchmark
 
 ***
 
-**To losslessly dump the trace to JSON and directly play it back:**
+**- To losslessly dump the trace to JSON and directly play it back:**
 
 ```code
 mkdir dump
@@ -99,7 +99,7 @@ voglreplay32 dump/jdump
 
 ***
 
-**Read a JSON trace and compile it back to a single file binary trace file:**
+**- Read a JSON trace and compile it back to a single file binary trace file:**
 
 ```code
 voglreplay32 --parse dump/jdump newtrace.bin
@@ -107,7 +107,7 @@ voglreplay32 --parse dump/jdump newtrace.bin
 
 ***
 
-**To trim any type of trace (full-stream or a already trimmed trace) to a new trace file:**
+**- To trim any type of trace (full-stream or a already trimmed trace) to a new trace file:**
 
 ```code
 voglreplay32 newtrace.bin --trim_file trimmed.bin --trim_len 2 --trim_frame 10
@@ -115,7 +115,7 @@ voglreplay32 newtrace.bin --trim_file trimmed.bin --trim_len 2 --trim_frame 10
 
 ***
 
-**To play back a trace endlessly (useful for very short trimmed traces):**
+**- To play back a trace endlessly (useful for very short trimmed traces):**
 
 ```code
 voglreplay32 trimmed.bin --endless
@@ -125,7 +125,7 @@ Feel free to edit JSON traces (and the loose files they refer to) as they are pl
 
 ***
 
-**To play back a trace in basic "interactive" mode:**
+**- To play back a trace in basic "interactive" mode:**
 
 ```voglreplay32 trace -interactive```
 
@@ -137,7 +137,7 @@ Note: The replay will flicker while paused on a single frame at the moment becau
 
 ***
 
-**Single/multi frame capturing mode during tracing**
+**- Single/multi frame capturing mode during tracing**
 
 ```code
 # single_frame_tracing.sh
@@ -153,17 +153,17 @@ Optionally, the first line of this file can specify the # of frames to capture (
 
 ***
 
-**To search a trace for all ```glXCreateContext``` calls:**
+**- To search a trace for all ```glXCreateContext``` calls:**
 
 ```voglreplay --find trace -find_func glXCreateContext```
 
 *** 
 
-**To search a trace for all instances of GL_DIFFUSE in any parameter or parameter array:**
+**- To search a trace for all instances of GL_DIFFUSE in any parameter or parameter array:**
 
 ```voglreplay --find trace -find_param GL_DIFFUSE```
 
-**To search a trace for all uses of texture handle 0x431 (or whatever) in a parameter or parameter array:**
+**- To search a trace for all uses of texture handle 0x431 (or whatever) in a parameter or parameter array:**
 
 ```voglreplay --find q3_trace.bin --find_param 0x431 --find_namespace GLtexture```
 
@@ -171,12 +171,12 @@ There are many more --find options, see the help text for info. You can also jus
 
 *** 
 
-**To dump trace statistics (GL func and extension histogram, etc.):**
+**- To dump trace statistics (GL func and extension histogram, etc.):**
 
 ```voglreplay --info trace.bin```
 
 ***
 
-**How to detect if libvogltrace is tracing your app:**
+**- How to detect if libvogltrace is tracing your app:**
 
 See if you can successfully dlsym() ```gliGetProcAddressRAD```.
