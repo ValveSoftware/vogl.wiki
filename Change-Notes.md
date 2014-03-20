@@ -1,3 +1,5 @@
+**3/19/19: More bug fixes found while snapshotting Cube 2, Steam 2ft/10ft client now supported (on AMD - still waiting for a bugfix from NV)
+
 **3/14/14: Should be pushed to github tonight or tomorrow latest:**
 
 - All changes needed to get the Steam 10ft UI tracing (through apitrace right now) and full-stream replaying are in. I've only just begun testing Steam 10ft with vogl, there could be other problems although I think full-stream is OK. Snapshotting 10ft is next. I'm currently debugging a 10ft VR rendering issue for Joe Ludwig, but to do so I need to finish testing snapshotting and natively tracing 10ft with vogl.
