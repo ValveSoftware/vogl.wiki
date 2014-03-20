@@ -171,6 +171,10 @@ Optionally, the first line of this file can specify the # of frames to capture (
 
 ```voglreplay32 --find --find_func "glX.*" --find_frame_low 8 --find_frame_high 10 q3_trace.bin```
 
+**- To limit the find to the specified call interval:**
+
+```voglreplay32 --find --find_func "glX.*" --find_call_low 10000 --find_call_high 12000 q3_trace.bin```
+
 There are many more --find options, see the help text for info. You can also just dump to JSON and grep the results but that can be a huge pain (due to aliasing and lack of context).
 
 *** 
