@@ -180,3 +180,5 @@ There are many more --find options, see the help text for info. You can also jus
 **- How to detect if libvogltrace is tracing your app:**
 
 See if you can successfully dlsym() ```gliGetProcAddressRAD```.
+
+Another, more sneaky way is to map a buffer for write-only access. Then call ```glGetBufferParameteriv``` with ```GL_BUFFER_ACCESS``` and make sure the buffer was really mapped as writable only. If it was mapped as read/write then somebody is tracing your calls. (Behind the scenes, libvogltrace will always force your buffer maps to be read/write, so it's able to safely trace the contents of buffers right before they are unmapped.)
