@@ -208,6 +208,8 @@ The following info is encoded in each filename:
 - Texture's internal format
 - Texture handle #
 
+The replayer will dump all FBO color attachments to separate PNG files.
+
 ***
 
 **- How to detect if libvogltrace is tracing your app:**
