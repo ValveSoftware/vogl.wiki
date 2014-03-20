@@ -10,7 +10,7 @@
 
 * Use VOGL_ASSERT, etc. for assertions, and the other helpers in voglcore for console output, etc.
 
-* We don't use stuff like Boost, but Loki is in there to help us debug GL type issues using its excellent typetraits classes. Don't use STL containers, or anything that could be impacted by the current locale setting (especially in the tracer!). Use our stuff in voglcore, or roll your own code instead whenever possible. (This is for the tracer, replayer, voglcore, and voglcommon. Outside of this you can do whatever makes sense.)
+* We don't use stuff like Boost, but Loki is in there to help us debug GL type issues using its excellent typetraits classes. Don't use STL containers, or anything that could be impacted by the current locale setting (especially in the tracer!). Use our stuff in voglcore, or roll your own code instead whenever possible. (This rule is targeted at the tracer, replayer, voglcore, and voglcommon. Outside of this you can do whatever is best to get the job done.)
 
 * C++ exceptions are _evil_ -- do not use them.
 
