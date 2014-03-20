@@ -2,13 +2,13 @@
 
 **Full-stream tracing using libvogltrace32/64.so:**
 
-You must have libturbojpeg installed to use the tracer SO:
+First, make sure you have libturbojpeg installed to use the tracer SO:
 
 ```code
 sudo apt-get install libturbojpeg:i386 libturbojpeg
 ```
 
-First, make sure you have the right build of vogl. If your app is 32-bit, you need to build the 32-bit version of vogl, etc. You won't get a good error if you mess this up, so use something like objdump, nm, etc. if you're not sure.
+Now make sure you have the right build of vogl. If your app is 32-bit, you need to build the 32-bit version of vogl, etc. You won't get a good error if you mess this up, so use something like objdump, nm, etc. if you're not sure.
 
 Here's a really simple example bash script that'll trace the specified command line:
 
