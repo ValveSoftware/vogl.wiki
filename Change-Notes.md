@@ -1,4 +1,37 @@
-3/19/19: Bug fixes for snapshotting Cube 2, bug fix for replaying NV traces on AMD (optimized out uniforms could cause us to pass down bogus locs), couple bug fixes for Steam 2ft/10ft client which is now supported (on AMD - still waiting for driver fixes from NV)
+**3/20/14: VoglEditor Features At The Time It Went Public**
+* Loading multi-frame trace files
+* Obtaining a GL state snapshot at any API call that is not within a glBegin/glEnd block
+* Save / Load debug sessions
+    * Saves a JSON file which links together the base trace file and all collected state snapshots
+    * Saves all collected state snapshots to disk
+* Traces can be replayed from within vogleditor
+* CPU-based timeline
+    * Indicates when frame boundaries occur
+    * Shows API call execution and cost
+    * Most expensive call is shown in red and all other calls are scaled between Red -> Green based on relative execution time
+* API call hierarchy
+    * Shows frames and API calls hierarchically
+    * Clicking on an API call will launch the replayer and collect a state snapshot after that call executes
+    * Icons indicate which API calls have a snapshot
+    * Supports searching entrypoints and parameters for a supplied string, and navigating to prev / next search match
+    * Supports jumping to prev / next draw call
+    * Supports jumping to prev / next snapshot
+* State snapshot panel
+    * Viewing all GL state within a snapshot
+    * Automatic diff'ing of state between two snapshots
+    * GL object explorers will default to displaying currently bound / active objects
+    * Visualization of all existing framebuffers, renderbuffers, and textures
+        * All visualizations can be scrolled and zoomed
+        * Ability to view RGBA (with customizable alpha blend color), RGB, individual color components, 1-component, and 1/component
+        * Support for viewing individual samples
+        * Support for Y-flipping the image
+    * Viewing of all created shader objects
+    * Viewing of all created program objects and their linked / attached shaders
+        * Linked shaders can be edited and saved back into the snapshot so that the changes affect the trace replay
+
+***
+
+3/19/14: Bug fixes for snapshotting Cube 2, bug fix for replaying NV traces on AMD (optimized out uniforms could cause us to pass down bogus locs), couple bug fixes for Steam 2ft/10ft client which is now supported (on AMD - still waiting for driver fixes from NV)
 
 A big thanks to [blackout24](https://github.com/blackout24) for filing the Cube 2 snapshot issues, and for testing our fixes.
 
