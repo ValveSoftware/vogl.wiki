@@ -187,8 +187,10 @@ There are many more --find options, see the help text for info. You can also jus
 
 **- To dump a PNG screenshot after every draw or blit:**
 
-```mkdir dump```
-```voglreplay32 steam_trimmed2 -dump_framebuffer_on_draw -dump_framebuffer_on_draw_prefix dump/cap```
+```code
+mkdir dump
+voglreplay32 steam_trimmed2 -dump_framebuffer_on_draw -dump_framebuffer_on_draw_prefix dump/cap
+```
 
 You'll wind up with a potentially large number of PNG files beginning with the "cap" prefix in the "dump" directory, like this:
 
