@@ -6,8 +6,6 @@
 
 * The tracer, replayer, or code in the voglcore and voglcommon libraries should _never_ directly call plain operator new/delete, or malloc/free, etc. Use vogl_new and vogl_malloc instead (use Find in Files for example patterns). The UI currently uses operator new but this may change once we wrap out heads around the specific needs of Qt. The tracer is a particularly unique case: in 32-bit processes it's under a huge amount of memory pressure in some games (like TF2). So be careful, even a temporary 10MB allocation can kill the traced process.
 
-* The tracer should NEVER crash the traced process, unless the GL call being issued would also always crash the driver. (Even so, the tracer should try to detect cases like this before calling the driver.)
-
 * Use VOGL_ASSERT, etc. for assertions, and the other helpers in voglcore for console output, etc.
 
 * We don't use stuff like Boost, but Loki is in there to help us debug GL type issues using its excellent typetraits classes. Don't use STL containers, or anything that could be impacted by the current locale setting (especially in the tracer!). Use our stuff in voglcore, or roll your own code instead whenever possible. (This rule is targeted at the tracer, replayer, voglcore, and voglcommon. Outside of this you can do whatever is best to get the job done.)
@@ -19,6 +17,10 @@
 * We've been doing this as a exclusively Linux project in order to make fast progress, but porting to OSX and Windows is inevitable. Our primary platform will always be Linux.
 
 * When modifying existing code or adding new code, please make your code look like the code in its immediate neighborhood. voglcore, voglcommon, voglgen, the tracer and replayer use underscores ("my_special_variable") for variable/function names, the "m_" prefix for member variables, the "g_" prefix for globals, and "s_" prefix for static. (We unfortunately haven't been following a single coding standard up to this point, so the UI and some of our tools do their own things.)
+
+GL and tracer specific conventions:
+
+* The tracer should NEVER crash the traced process, unless the GL call being issued would also always crash the driver. (Even so, the tracer should try to detect cases like this before calling the driver.)
 
 * Synchronously check for GL errors after more or less every GL call (try to follow the existing GL error checking patterns used in nearby parts of the codebase). Do not modify or diverge the traced app's GL state or usage patterns (including GL errors!) unless you know EXACTLY why doing so is important. The replayer has similar requirements - the general rule is to always play back the app's GL calls exactly as they were issued by the original traced process, even glGet's.
 
