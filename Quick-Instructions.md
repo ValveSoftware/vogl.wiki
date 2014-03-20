@@ -185,6 +185,27 @@ There are many more --find options, see the help text for info. You can also jus
 
 ***
 
+**- To dump a PNG screenshot after every draw or blit:**
+
+```mkdir dump```
+```voglreplay32 steam_trimmed2 -dump_framebuffer_on_draw -dump_framebuffer_on_draw_prefix dump/cap```
+
+You'll wind up with a potentially large number of PNG files beginning with the "cap" prefix in the "dump" directory, like this:
+
+```cap_GLCTR01263550_glEnd_FR000000_DCTR00000_W0286_H0050_FBO0162_GL_COLOR_ATTACHMENT0_GL_RGBA8_TEX0224.png```
+
+The following info is encoded into each filename:
+- GLCTR: GL call counter
+- FR: Frame #
+- DCTR: Frame draw counter
+- W, H: Width/height of FBO (or the default framebuffer)
+- FBO: Framebuffer object handle #
+- FBO attachment
+- Texture's internal format
+- Texture handle #
+
+***
+
 **- How to detect if libvogltrace is tracing your app:**
 
 See if you can successfully dlsym() ```gliGetProcAddressRAD```.
