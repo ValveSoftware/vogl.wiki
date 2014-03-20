@@ -6,7 +6,7 @@ Before you try tracing anything first make sure you have libturbojpeg installed:
 sudo apt-get install libturbojpeg:i386 libturbojpeg
 ```
 
-##Tracing using steamlauncher.sh##
+#Tracing using steamlauncher.sh#
 
     vogl/bin/steamlauncher.sh --gameid vogl/vogl_build/bin/glxspheres32
     vogl/bin/steamlauncher.sh --gameid vogl/vogl_build/bin/glxspheres64 --amd64
