@@ -30,7 +30,7 @@ If this works libvogltrace will wait for a keypress very early during initializa
 
 If for some reason LD_PRELOAD isn't your thing then go ahead and manually load libvogltrace32/64.so into your app and use dlsym() on the ```gliGetProcAddressRAD``` exported function. (Or you can just call  ```glXGetProcAddress()```, but I don't think that will work on Optimus. BTW, we don't officially support Optimus.)
 
-Note: There's also a very useful script in bin/steamlauncher.sh that will trace games already on Steam. This script will set LD_PRELOAD to the right thing and use Steam itself to launch the game. More details soon, for now just see our [readme.md](https://github.com/ValveSoftware/vogl/blob/master/README.md) file.
+Note: There's also a very useful script in ```bin/steamlauncher.sh``` that will trace games already on Steam. This script will set LD_PRELOAD to the right thing and use Steam itself to launch the game. More details soon, for now just see our [readme.md](https://github.com/ValveSoftware/vogl/blob/master/README.md) file.
 
 ***
 
