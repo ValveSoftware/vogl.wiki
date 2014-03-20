@@ -153,11 +153,11 @@ Optionally, the first line of this file can specify the # of frames to capture (
 
 **- To search a trace for all ```glXCreateContext``` calls:**
 
-```voglreplay --find trace -find_func glXCreateContext```
+```voglreplay32 --find trace -find_func glXCreateContext```
 
 **- To search a trace for all instances of GL_DIFFUSE in any parameter or parameter array:**
 
-```voglreplay --find trace -find_param GL_DIFFUSE```
+```voglreplay32 --find trace -find_param GL_DIFFUSE```
 
 **- To search a trace for all uses of texture handle [42](http://en.wikipedia.org/wiki/Phrases_from_The_Hitchhiker%27s_Guide_to_the_Galaxy#Answer_to_the_Ultimate_Question_of_Life.2C_the_Universe.2C_and_Everything_.2842.29) in a parameter or parameter array:**
 
