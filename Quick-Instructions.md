@@ -66,7 +66,7 @@ You can do single/multi-frame snapshots of glretrace's output too -- it's just a
 **- To play back a trace with verbose debug output:**
 
 ```code
-voglreplay --debug --verbose trace
+voglreplay32 --debug --verbose trace
 ```
 
 ***
@@ -161,7 +161,7 @@ Optionally, the first line of this file can specify the # of frames to capture (
 
 **- To search a trace for all uses of texture handle [42](http://en.wikipedia.org/wiki/Phrases_from_The_Hitchhiker%27s_Guide_to_the_Galaxy#Answer_to_the_Ultimate_Question_of_Life.2C_the_Universe.2C_and_Everything_.2842.29) in a parameter or parameter array:**
 
-```voglreplay --find q3_trace.bin --find_param 42 --find_namespace GLtexture```
+```voglreplay32 --find q3_trace.bin --find_param 42 --find_namespace GLtexture```
 
 **- To find all calls to functions beginning with the prefix "glX" using POSIX regex:**
 
@@ -177,7 +177,7 @@ There are many more --find options, see the help text for info. You can also jus
 
 **- To dump trace statistics (GL func and extension histogram, etc.):**
 
-```voglreplay --info trace.bin```
+```voglreplay32 --info trace.bin```
 
 ***
 
