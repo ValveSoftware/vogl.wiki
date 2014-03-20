@@ -1,6 +1,6 @@
 ***
 
-Before you try tracing anything first make sure you have libturbojpeg installed:
+Before tracing anything first make sure you have libturbojpeg installed:
 
 ```code
 sudo apt-get install libturbojpeg:i386 libturbojpeg
