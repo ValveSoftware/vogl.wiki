@@ -1,4 +1,4 @@
-**3/19/19: Bug fixes for snapshotting Cube 2, couple bug fixes for Steam 2ft/10ft client which is now supported (on AMD - still waiting for a bugfix from NV)**
+**3/19/19: Bug fixes for snapshotting Cube 2, bug fix for replaying NV traces on AMD (optimized out uniforms could cause us to pass down bogus locs), couple bug fixes for Steam 2ft/10ft client which is now supported (on AMD - still waiting for a bugfix from NV)**
 
 ***
 
