@@ -19,7 +19,7 @@ You should now have something like the following in your temp directory:
 
 **- Tracing by directly using libvogltrace32/64.so:**
 
-This method will be familiar to you if you've used apitrace's tracer (glxtrace.so) before. The major difference is libvogltrace.so doesn't default to always writing a trace file. In order to get a full-stream trace you must specify the "--vogl_tracefile X.bin" option in the VOGL_CMD_LINE environment variable. Alternately, the tracer will try to read its command line options from the ```vogl_cmd_line.txt``` file in the current directory. (Unlike apitrace, our tracer can write single/multi-frame snapshots too. See "Single/multi frame capturing mode during tracing", below.)
+This method will be familiar to you if you've used apitrace's tracer (glxtrace.so) before. The major difference is libvogltrace.so doesn't default to always writing a trace file. In order to get a full-stream trace you must specify the "--vogl_tracefile X.bin" option in the ```VOGL_CMD_LINE``` environment variable. Alternately, the tracer will try to read its command line options from the ```vogl_cmd_line.txt``` file in the current directory. (Unlike apitrace, our tracer can write single/multi-frame snapshots too. See "Single/multi frame capturing mode during tracing", below.)
 
 Here's a example bash script that'll create a full-stream trace of the executable specified on the command line:
 
