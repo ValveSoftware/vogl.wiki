@@ -1,4 +1,4 @@
-**3/19/19: More bug fixes found while snapshotting Cube 2, Steam 2ft/10ft client now supported (on AMD - still waiting for a bugfix from NV)
+**3/19/19: More bug fixes found while snapshotting Cube 2, Steam 2ft/10ft client now supported (on AMD - still waiting for a bugfix from NV)**
 
 **3/14/14: Should be pushed to github tonight or tomorrow latest:**
 
