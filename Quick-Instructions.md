@@ -163,7 +163,7 @@ Optionally, the first line of this file can specify the # of frames to capture (
 
 ```voglreplay --find q3_trace.bin --find_param 42 --find_namespace GLtexture```
 
-**- To find all calls to functions beginning with the prefix "glX" using POSIX regex:
+**- To find all calls to functions beginning with the prefix "glX" using POSIX regex:**
 
 ```voglreplay32 --find --find_func "glX.*" q3_trace.bin```
 
