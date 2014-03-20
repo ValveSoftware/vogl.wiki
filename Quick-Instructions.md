@@ -6,7 +6,7 @@ Before you try tracing anything first make sure you have libturbojpeg installed:
 sudo apt-get install libturbojpeg:i386 libturbojpeg
 ```
 
-Then make sure you have the right build of vogl. If your app is 32-bit, you need to build the 32-bit version of vogl, etc. You won't get a good error if you mess this up, so use something like objdump, nm, etc. if you're not sure.
+Then make sure you have the right build of vogl. If your app is 32-bit, you need to build the 32-bit version of vogl, etc. You won't get a good error if you mess this up, so use something like objdump, nm, etc. if you're not sure. See [README.md](https://github.com/ValveSoftware/vogl/blob/master/README.md) for build instructions.
 
 **- Tracing using steamlauncher.sh**
 
@@ -41,7 +41,7 @@ If this works libvogltrace will wait for a keypress very early during initializa
 
 If for some reason LD_PRELOAD isn't your thing then go ahead and manually load libvogltrace32/64.so into your app and use dlsym() on the ```gliGetProcAddressRAD``` exported function. (Or you can just call  ```glXGetProcAddress()```, but I don't think that will work on Optimus. BTW, we don't officially support Optimus.)
 
-The above are low-level details. You can also use the ```bin/steamlauncher.sh``` script to trace Steam games or arbitrary executables. This script will set LD_PRELOAD for you, and use Steam itself to launch Steam games with the proper environment. More details soon, for now just see our [readme.md](https://github.com/ValveSoftware/vogl/blob/master/README.md) file.
+The above are low-level details. You can also use the ```bin/steamlauncher.sh``` script to trace Steam games or arbitrary executables. This script will set LD_PRELOAD for you, and use Steam itself to launch Steam games with the proper environment. More details soon, for now just see our [README.md](https://github.com/ValveSoftware/vogl/blob/master/README.md) file.
 
 ***
 
