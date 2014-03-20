@@ -161,9 +161,9 @@ Optionally, the first line of this file can specify the # of frames to capture (
 
 ```voglreplay --find trace -find_param GL_DIFFUSE```
 
-**- To search a trace for all uses of texture handle 0x431 (or whatever) in a parameter or parameter array:**
+**- To search a trace for all uses of texture handle [42](http://en.wikipedia.org/wiki/Phrases_from_The_Hitchhiker%27s_Guide_to_the_Galaxy#Answer_to_the_Ultimate_Question_of_Life.2C_the_Universe.2C_and_Everything_.2842.29) in a parameter or parameter array:**
 
-```voglreplay --find q3_trace.bin --find_param 0x431 --find_namespace GLtexture```
+```voglreplay --find q3_trace.bin --find_param 42 --find_namespace GLtexture```
 
 There are many more --find options, see the help text for info. You can also just dump to JSON and grep the results but that can be a huge pain (due to aliasing and lack of context).
 
