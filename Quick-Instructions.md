@@ -1,9 +1,9 @@
 ***
 
-Before tracing anything first make sure you have libturbojpeg installed:
+Before doing anything first make sure you have a few things installed:
 
 ```code
-sudo apt-get install libturbojpeg:i386 libturbojpeg
+sudo apt-get install libturbojpeg:i386 libturbojpeg libtinyxml-dev:i386 libtinyxml-dev
 ```
 
 Then make sure you have the right build of vogl. If your app is 32-bit, you need to build the 32-bit version of vogl, etc. You won't get a good error if you mess this up, so use something like objdump, nm, etc. if you're not sure. See [README.md](https://github.com/ValveSoftware/vogl/blob/master/README.md) for build instructions.
