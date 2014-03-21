@@ -1,6 +1,6 @@
 ***
 
-Before doing anything first make sure you have a few things installed:
+Before doing anything make sure you have a few things installed:
 
 ```code
 sudo apt-get install libturbojpeg:i386 libturbojpeg libtinyxml-dev:i386 libtinyxml-dev
