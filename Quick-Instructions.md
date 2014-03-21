@@ -41,6 +41,8 @@ If this works libvogltrace will wait for a keypress very early during initializa
 
 If for some reason LD_PRELOAD isn't your thing then go ahead and manually load libvogltrace32/64.so into your app and use dlsym() on the ```gliGetProcAddressRAD``` exported function. (Or you can just call  ```glXGetProcAddress()```, but I don't think that will work on Optimus. BTW, we don't officially support Optimus.)
 
+If tracing causes your game to hitch, try writing the trace file to an SSD. Also, you may want to investigate [tweaking your disk caching settings](http://lonesysadmin.net/2013/12/22/better-linux-disk-caching-performance-vm-dirty_ratio/).
+
 ***
 
 **- Basic replay of a trace:**
