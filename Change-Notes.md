@@ -1,4 +1,4 @@
-**3/21/14: KHR_debug support, added "-msaa X" option to replayer to control the default framebuffer's multisampling settings, added a few more API's to the display list whitelist.
+**3/21/14:** KHR_debug support, added "-msaa X" option to replayer to control the default framebuffer's multisampling settings, added a few more API's to the display list whitelist.
 
 New API's added to replayer whitelist: DebugMessageControl, DebugMessageInsert, DebugMessageCallback, GetDebugMessageLog, PushDebugGroup, PopDebugGroup, ObjectLabel, GetObjectLabel, ObjectPtrLabel, GetObjectPtrLabel
 
