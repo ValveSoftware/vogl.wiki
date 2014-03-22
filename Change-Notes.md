@@ -1,3 +1,11 @@
+**3/21/14: KHR_debug support, added "-msaa X" option to replayer to control the default framebuffer's multisampling settings, added a few more API's to the display list whitelist.
+
+New API's added to replayer whitelist: DebugMessageControl, DebugMessageInsert, DebugMessageCallback, GetDebugMessageLog, PushDebugGroup, PopDebugGroup, ObjectLabel, GetObjectLabel, ObjectPtrLabel, GetObjectPtrLabel
+
+GetPointerv() is not supported yet, but tracing/replaying call streams with this API call will work fine.
+
+Right now We just remap any handles or pointers (as needed) and pass on the labels to the driver. We'll be adding the debug labels to our snapshot system soon (after that we can plum them up into the UI).
+
 **3/20/14: VoglEditor Features At The Time It Went Public**
 * Loading multi-frame trace files
 * Obtaining a GL state snapshot at any API call that is not within a glBegin/glEnd block
