@@ -4,7 +4,7 @@ New API's added to replayer whitelist: DebugMessageControl, DebugMessageInsert, 
 
 GetPointerv() is not supported yet, but tracing/replaying call streams with this API call will work fine.
 
-Right now We just remap any handles or pointers (as needed) and pass on the labels to the driver. We'll be adding the debug labels to our snapshot system soon (after that we can plum them up into the UI).
+Right now we just remap any handles or pointers (as needed) and pass on the labels to the driver. We'll be adding the debug labels to our snapshot system soon (after that we can plum them up into the UI).
 
 **3/20/14: VoglEditor Features At The Time It Went Public**
 * Loading multi-frame trace files
