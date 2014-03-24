@@ -26,4 +26,4 @@ GL and tracer specific conventions:
 
 * New GL code must be tested on both NVidia's and AMD's closed source drivers in both compat and core profiles before it is declared to "work". Intel's open source driver will be added soon.
 
-* Run the regression test before checking in after making non-trivial changes to voglcore, the tracer/replayer/etc. (We'll have the regression test pushed up to github very soon.)
+* Run the regression test before checking in. (Once it's pushed up.. which should be very soon.)
