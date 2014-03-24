@@ -25,3 +25,5 @@ GL and tracer specific conventions:
 * Synchronously check for GL errors after more or less every GL call (try to follow the existing GL error checking patterns used in nearby parts of the codebase). Do not modify or diverge the traced app's GL state or usage patterns (including GL errors!) unless you know EXACTLY why doing so is important. The replayer has similar requirements - the general rule is to always play back the app's GL calls exactly as they were issued by the original traced process, even glGet's.
 
 * New GL code must be tested on both NVidia's and AMD's closed source drivers in both compat and core profiles before it is declared to "work". (Intel's open source driver will be added soon, followed by AMD/NVidia's open source drivers as time permits.)
+
+* Run the regression test before checking in after making non-trivial changes to voglcore, the tracer/replayer/etc. (We'll have the regression test pushed up to github very soon.)
