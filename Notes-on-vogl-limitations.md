@@ -10,11 +10,15 @@ So if you are expecting something really slick like PIX then you're in for a bit
 
 Peter Lohrmann is working on bootstrapping the UI. We're currently using it to help us debug the debugger itself (which is progress of sorts), but there's a bunch of work left before you could use it to debug a title with it.
 
+***
+
 * We don't support LD_PRELOAD-style tracing on Optimus setups. 
 
 We do support manually loading our tracer (libvogltrace32/64.so) on Optimus, but it's not something we've had the time to test much. To do this, manually load libvogltrace and dlsym() the gliGetProcAddressRAD() function (to be renamed to voglGetProcAddress()).
 
 We would like to support LD_PRELOAD-style tracing on Optimus, but honestly it's challenging enough to do this on vanilla desktop stacks. Once you throw 2 drivers in there all bets are off with all the tracers I've tried (including apitrace - it just core dumps when I tried a few months ago). Any help in this area would be great.
+
+***
 
 * Can't take state snapshots during tracing while any buffers are currently mapped. 
 
@@ -22,12 +26,16 @@ We can during replaying now (while trimming or debugging), just not during traci
 
 Reliably removing this limitation during tracing in all scenarios seems challenging.
 
+***
+
 * GL 4.x is not supported for full-stream or snapshotting
 
 There's a lot of GL 4.x stuff that will work, but it's not been a priority to support the latest bleeding edge stuff. Almost all shipped GL products we're seeing only use GL 3.x, at best. Interestingly, the biggest/most ported releases tend to use a very conservative set of GL v2/v3.
 
 Cubemap arrays not supported for snapshotting yet (but are OK for full-stream)
 Here's the list of texture types we can snapshot: 1D, 2D, RECTANGLE, CUBE_MAP, 1D_ARRAY, 2D_ARRAY, 3D, 2D_MULTISAMPLE, and 2D_MULTISAMPLE_ARRAY. Incomplete textures are OK, but you'll get a warning if you haven't properly set GL_TEXTURE_MAX_LEVEL (which you most definitely should always do because not doing so is unreliable in practice).
+
+***
 
 * Abuse of GL handles+multiple contexts
 
@@ -37,6 +45,8 @@ Let's say you create a second context that shares with your first context. It ge
 
 But on the 2nd context, the texture remains bound, glIsTexture() returns false, but I can still retrieve the texture's width. If I call glGenTextures() handle 1 gets immediately reused, even though it's still bound (as reported by glGet() on GL_TEXTURE_BINDING_2D) and even though I can retrieve texture 1's width. At this point handle 1 means two different things (!) on this specific context, which is most wonderful. If I then rebind texture handle 1 (which was just re-genned) I can no longer retrieve the width.
 
+***
+
 * Can't snapshot textures after they are deleted (but still bound elsewhere)
 
 We support snapshotting shaders that have been attached to programs and then immediately deleted. We also support snapshotting programs that have been deleted but are still bound. These are pretty common GL patterns. At program link time we make a deep copy of all attached shaders (called the "link time snapshot" in the code), so we can guarantee we can snapshot and recreate the program's actual linked state no matter what the app does with the shaders after linking.
@@ -45,13 +55,19 @@ However, there are other scenarios (such as binding a texture to a FBO, then del
 
 vogl will spit out an error and typically try to continue snapshotting when it encounters a handle attached to an object that has been deleted (and we've lost track of). You'll get a handle remap error, because we won't know how to remap the handle from the GL replay domain back into the trace domain. The snapshot may cause the replayer to diverge, though.
 
+***
+
 * Deleted buffers that are still bound can become unbound while snapshotting
 
 The snapshot system temporarily binds various buffers on each context to snapshot them. If a deleted buffer is bound on a context, it may become permanently unbound after a snapshot (because when we bind a new buffer the old, deleted buffer on that binding point goes away). One workaround is to make sure you always unbind your buffers before deleting them. Longer term, we're probably going to be moving to a system which uses a temporary helper context (that shares lists/objects with each app's context) to avoid manipulating the app's contexts as much as possible.
 
+***
+
 * During replaying the default (GLX) framebuffer is always 32-bit RGBA, no MSAA, with a 24/8 depth stencil buffer. 
 
 On the todo list, but this hasn't been a problem so far. Apps that use MSAA tend to use renderbuffers or maybe MSAA textures, probably because this is more portable (vs. mucking around with the default GLX framebuffer's setup). It's possible for an app replay to diverge if the default framebuffer has a configuration that it didn't have during tracing, but in practice I haven't seen this happen.
+
+***
 
 * Replay window auto-resizing can be a problem in some apps
 
@@ -61,13 +77,19 @@ If the window auto-resizes too much use "-lock_window_dimensions -width X -heigh
 
 We may switch to apitrace-style multiple windows, or maybe pbuffers, to work around this (needs investigation).
 
+***
+
 * Can't snapshot inside of glBegin/glEnd regions.
 
 We didn't think it was worth the extra complexity to be able to snapshot/restore within glBegin/glEnd sequences, so either snapshot right before or right after the region. (Hey, at least we support snapshotting apps that use glBegin at all!)
 
+***
+
 * Display list limitations
 
 No recursion and no resources can be bound in the display list but textures. We do support around 400 API's inside of display lists. GL display lists are ancient API's at this point, so I don't think we'll do much more in this area unless a big title from the past uses them. (We do already support Doom3's usage of GL display lists, though.)
+
+***
 
 * Be careful deleting contexts that share lists with other contexts
 
@@ -75,9 +97,13 @@ We support tracing/replaying/snapshotting/restoring the state of multiple contex
 
 vogl can't snapshot state if the "root" context of a sharelist group is destroyed while other leaf contexts are still present. Either snapshot immediately after all the leaf contexts are destroyed, or reorder your context deletions so the root gets killed last. In 99% of cases none of this matters; most apps just delete all their contexts at once or just leak them at exit.
 
+***
+
 * Forking while tracing
 
 We've encountered problems with this on some apps (mostly Mono ones I think). Needs investigation, we haven't tested it and it's low priority unless an important enough engine or title does it.
+
+***
 
 * Try to delete your contexts before exiting
 
@@ -87,9 +113,13 @@ The replayer does support unflushed traces (with no trace archive at the end), b
 
 Also, not properly tearing down your contexts before exiting actually makes it very difficult for us to fully flush any in-progress asynchronous PBO readbacks (used for real-time JPEG capturing).
 
+***
+
 * Driver compat
 
 We've tested the most on NVidia, a moderate amount on AMD, and (unfortunately) very very little on Intel's open source driver so far. (Not purposely - it's just a time limitation.) We mostly ping-pong between NVidia and AMD as driver bugs pop up and we wait for the vendor to provide us with fixes. A developer at LunarG is now helping us get vogl working on Intel's open source driver.
+
+***
 
 * Program binary gotchas
 
@@ -99,12 +129,15 @@ We've gone back and forth with always disabling program binaries by default in t
 
 Note program binaries are usually *extremely* fragile, so traces containing program binaries may only be replayable on the exact driver version you captured them on.
 
+***
+
 * Can't take a snapshot while tracing if other threads have contexts current
 
 We take the snapshot immediately after the next glXSwapBuffers() call. The tracer will attempt to make each context current on the same thread that calls glXSwapBuffers() so it can take a snapshot, but it won't be able to do this if the app has any helper contexts current on the other thread(s). So don't leave your helper contexts current across swaps if you want to take a snapshot. (We couldn't think of a reliable/robust way around this limitation.) 
 
 To snapshot during tracing, write a file named ```__trigger_capture__``` to the app's current directory and the tracer will immediately take a snapshot. You can take as many snapshots as you want while tracing. (Of course, you can't have specified "--vogl_tracefile X" on your command line, which would have put the tracer into full-stream mode.) I'll better document this within a day or so, for now just search the code in vogl_intercept.cpp.
 
+***
 
 * Replayer whitelist
 
@@ -118,25 +151,37 @@ Some of the newer GL debug related funcs aren't in the whitelist yet, I'll be ad
 
 You'll get warnings if you call GetProcAddress() on GL/GLX functions that are not in the whitelist. This is typically harmless, most apps use GL extension libraries that retrieve the addresses of hundreds to thousands of GL funcs they never actually call.
 
+***
+
 * Replayer always renders to a window
 
 If your desktop resolution is limited to (say for example) 1024x768, but the trace wants a 1600x1200 window, it'll play back OK except the default framebuffer's backbuffer will not be fully retrievable. This causes problems for things like the regression test, which want to read the backbuffer's full contents and compute a CRC. We're guessing pbuffers will solve this.
+
+***
 
 * Tracing on driver X and playing back (or snapshotting) on driver Y is not well tested
 
 There are probably dragons here. We're testing this more often now that we have a regression test, but this scenario can be challenging. We have successfully played back a number of titles on AMD that were recorded on NVidia, for example. But some diverge for obvious reasons, like Doom3 which uses a number of NVidia extensions missing on AMD.
 
+***
+
 * If the traced app crashes, or exits without destroying its contexts, the tracer can't save the last ~2 screen captures when using --vogl_dump_jpeg_screenshots or --vogl_dump_png_screenshots
 
 Currently the tracer always uses a glReadPixels() with a set of pixel pack buffers to avoid stalling the pipeline when screen capturing is enabled. We couldn't find a reliable way of retrieving the final few frames when the app crashes, or when it failed to destroy its contexts on exit. It seemed cleaner to just not write the final few screenshots vs. risking core dumping the app as we attempt to make GL calls to retrieve the final few frames. We'll eventually add a mode that always does synchronous glReadPixels() if this is important.
+
+***
 
 * All trace packets during trimming must currently fit into memory
 
 This is not an issue in 64-bit builds, but in 32-bit builds on some traces the replayer's snapshot code can run out of memory if you try to make trims containing large numbers of packets.
 
+***
+
 * Tracer temporarily requires ~50 MB of free memory while snapshotting
 
 This can be a problem in 32-bit processes (such as Team Fortress 2) that are under extreme memory pressure. We'll be fixing this by better splitting up the binary JSON document serialization process.
+
+***
 
 * Default framebuffer snapshot problems on AMD
 
