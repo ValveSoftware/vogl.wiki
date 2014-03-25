@@ -43,6 +43,10 @@ However, there are other scenarios (such as binding a texture to a FBO, then del
 
 vogl will spit out an error and typically try to continue snapshotting when it encounters a handle attached to an object that has been deleted (and we've lost track of). You'll get a handle remap error, because we won't know how to remap the handle from the GL replay domain back into the trace domain. The snapshot may cause the replayer to diverge, though.
 
+* Deleted buffers that are still bound can become unbound while snapshotting
+
+The snapshot system temporarily binds various buffers on each context to snapshot them. If a deleted buffer is bound on a context, it may become permanently unbound after a snapshot (because when we bind a new buffer the old, deleted buffer on that binding point goes away). One workaround is to make sure you always unbind your buffers before deleting them. Longer term, we're probably going to be moving to a system which uses a temporary helper context (that shares lists/objects with each app's context) to avoid manipulating the app's contexts as much as possible.
+
 * During replaying the default (GLX) framebuffer is always 32-bit RGBA, no MSAA, with a 24/8 depth stencil buffer. 
 
 On the todo list, but this hasn't been a problem so far. Apps that use MSAA tend to use renderbuffers or maybe MSAA textures, probably because this is more portable (vs. mucking around with the default GLX framebuffer's setup). It's possible for an app replay to diverge if the default framebuffer has a configuration that it didn't have during tracing, but in practice I haven't seen this happen.
