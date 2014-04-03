@@ -53,7 +53,7 @@ If tracing causes your game to hitch, try writing the trace file to a SSD. You m
 
 ***
 
-**- To convert a apitrace .trace file to our trace format:**
+**<a name="apitraceconvert"></a>- To convert a apitrace .trace file to our trace format:**
 
 You basically just trace apitrace's glretrace app in --benchmark mode (so apitrace doesn't do tons of glGetErrors):
 
