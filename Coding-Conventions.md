@@ -22,6 +22,8 @@ GL and tracer specific conventions:
 
 * The tracer should NEVER crash the traced process, unless the GL call being issued would also always crash the driver. (Even so, the tracer should try to detect cases like this before calling the driver.)
 
+* Tracer perf: Be VERY careful what you do in the tracer's GL wrapper functions. Remember the app will be calling many of these functions many thousands or tens of thousands of times per frame, sometimes from multiple threads. Some GL entrypoints (such as glActiveTexture) are critical hotspots in many games, so even adding a few lines of code to these wrappers can noticeably slow down the traced app.
+
 * Synchronously check for GL errors after more or less every GL call (try to follow the existing GL error checking patterns used in nearby parts of the codebase). Do not modify or diverge the traced app's GL state or usage patterns (including GL errors!) unless you know EXACTLY why doing so is important. The replayer has similar requirements - the general rule is to always play back the app's GL calls exactly as they were issued by the original traced process, even glGet's.
 
 * New GL code must be tested on both NVidia's and AMD's closed source drivers in both compat and core profiles before it is declared to "work". Intel's open source driver will be added soon.
