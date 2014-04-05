@@ -10,7 +10,7 @@ The entire UI is still very, very new. The texture, renderbuffer, and default fr
 
 So if you are expecting something really slick like PIX then you're in for a bit of a wait. But we're confident the foundation and general approach we're using to build the debugger is reasonably solid and has legs.
 
-Peter Lohrmann is working on bootstrapping the UI. We're currently using it to help us debug the debugger itself (which is progress of sorts), but there's a bunch of work left before you could use it to debug a title with it.
+Peter Lohrmann is working on bootstrapping the UI. We're currently using it to help us debug the debugger itself (which is progress of sorts), but there's a bunch of work left before you could probably use it to debug a title with it.
 
 ***
 
