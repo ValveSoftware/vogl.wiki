@@ -4,6 +4,8 @@ All debuggers have limitations. Most of the time, you don't really know what the
 
 * Right now vogl is only a GL v1-v3.3. core/compat profile tracing/snapshotting framework and toolset, and the UI is a total work in progress.
 
+We do already support a bunch of GL 4.x API's, all GL 4.x target types, and things like compute shaders and image unit bindings. But there's a ton of GL 4.x stuff not supported yet. GL 4.x support is our next major goal after 3.x support is stable and validated in more apps.
+
 The entire UI is still very, very new. The texture, renderbuffer, and default framebuffer viewer in particular is very basic. It has little support for viewing traces that have multiple contexts. There are dragons in there on top of dragons.
 
 So if you are expecting something really slick like PIX then you're in for a bit of a wait. But we're confident the foundation and general approach we're using to build the debugger is reasonably solid and has legs.
