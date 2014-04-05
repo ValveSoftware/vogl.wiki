@@ -34,8 +34,7 @@ Reliably removing this limitation during tracing in all scenarios seems challeng
 
 There's a lot of GL 4.x stuff that will work, but it's not been a priority to support the latest bleeding edge stuff. Almost all shipped GL products we're seeing only use GL 3.x, at best. Interestingly, the biggest/most ported releases tend to use a very conservative set of GL v2/v3.
 
-Cubemap arrays not supported for snapshotting yet (but are OK for full-stream)
-Here's the list of texture types we can snapshot: 1D, 2D, RECTANGLE, CUBE_MAP, 1D_ARRAY, 2D_ARRAY, 3D, 2D_MULTISAMPLE, and 2D_MULTISAMPLE_ARRAY. Incomplete textures are OK, but you'll get a warning if you haven't properly set GL_TEXTURE_MAX_LEVEL (which you most definitely should always do because not doing so is unreliable in practice).
+Cubemap arrays are now supported for snapshotting, but this target type hasn't been tested much yet. Here's the list of texture types we can snapshot: 1D, 2D, RECTANGLE, CUBE_MAP, CUBE_MAP_ARRAY, 1D_ARRAY, 2D_ARRAY, 3D, BUFFER, 2D_MULTISAMPLE, and 2D_MULTISAMPLE_ARRAY. Incomplete textures are OK, but you'll get a warning if you haven't properly set GL_TEXTURE_MAX_LEVEL (which you most definitely should always do because not doing so is unreliable in practice).
 
 ***
 
