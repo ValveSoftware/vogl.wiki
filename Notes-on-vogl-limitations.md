@@ -14,7 +14,7 @@ Peter Lohrmann is working on bootstrapping the UI. We're currently using it to h
 
 ***
 
-* We don't support LD_PRELOAD-style tracing on Optimus setups. 
+* We don't support LD_PRELOAD-style tracing on Optimus setups (popular on laptops). 
 
 We do support manually loading our tracer (libvogltrace32/64.so) on Optimus, but it's not something we've had the time to test much. To do this, manually load libvogltrace and dlsym() the gliGetProcAddressRAD() function (to be renamed to voglGetProcAddress()).
 
