@@ -26,7 +26,7 @@ We would like to support LD_PRELOAD-style tracing on Optimus, but honestly it's 
 
 We can during replaying now (while trimming or debugging), just not during tracing. This is typically not a problem because almost all apps just map a buffer, poke around inside the mapped region (reading and/or writing with the CPU), then unmap and move on.
 
-Reliably removing this limitation during tracing in all scenarios seems challenging.
+Reliably removing this limitation during tracing in all scenarios seems challenging, but we will be adding support for snapshotting during tracing when buffers are completely mapped (which is always the case in the apps we've seen that do this).
 
 ***
 
