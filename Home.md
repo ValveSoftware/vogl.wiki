@@ -6,6 +6,8 @@
 
 [Release Notes](https://github.com/ValveSoftware/vogl/wiki/Change-Notes)
 
+[Developer Blogs](https://github.com/ValveSoftware/vogl/wiki/Developer-Blogs)
+
 ## Docs:
 
 [Coding Conventions](https://github.com/ValveSoftware/vogl/wiki/Coding-Conventions)
