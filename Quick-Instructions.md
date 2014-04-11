@@ -17,7 +17,7 @@ You should now have something like the following in your temp directory:
 
     /tmp/vogltrace.glxspheres64.2014_01_20-16_19_34.bin
 
-**- Tracing by directly using libvogltrace32/64.so:**
+**<a name="vogltrace"></a>- Tracing by directly using libvogltrace32/64.so:**
 
 This method will be familiar to you if you've used apitrace's tracer (glxtrace.so) before. The major difference is libvogltrace.so doesn't default to automatically writing a trace file. In order to get a full-stream trace you must specify the "--vogl_tracefile X.bin" option in the ```VOGL_CMD_LINE``` environment variable. Alternately, the tracer will try to read its command line options from the ```vogl_cmd_line.txt``` file in the current directory. (Unlike apitrace, our tracer can write single/multi-frame snapshots too, which is why it doesn't default to writing a full-stream trace. See "Single/multi frame capturing mode during tracing", below.)
 
