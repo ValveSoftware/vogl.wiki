@@ -12,6 +12,8 @@
 
 [Coding Conventions](https://github.com/ValveSoftware/vogl/wiki/Coding-Conventions)
 
+[Regression Test System](https://github.com/ValveSoftware/vogl/wiki/Regression-Test-System)
+
 [Current GL Compatibility](https://github.com/ValveSoftware/vogl/wiki/Current-GL-Compatibility)
 
 [Map of the codebase](https://github.com/ValveSoftware/vogl/wiki/Simple-Map-of-the-Codebase)
