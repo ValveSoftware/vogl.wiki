@@ -53,7 +53,7 @@ for any corresponding short options.
 
 How to add more traces to the test:
 
-Play an apitrace of the GL callstream you want to add into the tests/traces directory. (You can also use vogl traces, but we're trying to purposely avoid doing this. Test coverage is better is using apitrace, apitrace can play back on multiple threads, and its trace format is relatively stable vs. vogl's.)
+Place an apitrace .trace file of the GL callstream you want to add into the tests/traces directory. (You can also use vogl traces, but we're trying to purposely avoid doing this. Test coverage is better is using apitrace, apitrace can play back on multiple threads, and its trace format is relatively stable vs. vogl's.)
 
 Now edit tests.json and add a new object like this:
 
@@ -71,7 +71,7 @@ Now edit tests.json and add a new object like this:
 }
 ```
 
-Most fields are self-explanatory. Set window_width/window_height to the replayer window dimensions needed by the trace. 
+Most fields are self-explanatory. Set window_width/window_height to the replayer window dimensions needed by the trace. GL traces which utilize multiple windows (or resize the window during playback) aren't a good fit for the current system.
 
 One of the most important fields to get right is comparison_sum_threshold. If it's is 0, CRC-64 is used for divergence checking, otherwise the replayer uses a simple sum of per-component differences. Some GPU's are not deterministic when multisampling is used, so you should definitely set this value to a non-zero value if your trace utilizes multisampling. Also, we've found a few non-multisampled traces that require per-component differences for unknown reasons (they diverge during replaying but only in very minor ways, like in the backbuffer LSB's around edges). apitrace has the same issue so we do not think this is a problem with vogl or the driver. The only way to determine if your trace should use CRC-64's vs. thresholding is to try it.
 
