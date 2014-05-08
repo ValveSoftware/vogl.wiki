@@ -6,7 +6,7 @@
 
 [Release Notes](https://github.com/ValveSoftware/vogl/wiki/Change-Notes)
 
-[Developer Blogs](https://github.com/ValveSoftware/vogl/wiki/Developer-Blogs)
+[Public Roadmap, Developer Blogs](https://github.com/ValveSoftware/vogl/wiki/Public-Roadmap,-Developer-Blogs)
 
 ## Docs:
 
