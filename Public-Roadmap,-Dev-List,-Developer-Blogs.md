@@ -6,8 +6,18 @@
 
 [Mike Sartain](http://linux-debugger-bits.blogspot.com/)
 
-[Rich Geldreich](http://richg42.blogspot.com/)
+[Rich Geldreich](http://richg42.blogspot.com/) 
 
 [Peter Lohrmann](http://plohrmann.blogspot.com/)
 
 [John McDonald](http://basisspace.blogspot.com/)
+
+## Twitter
+
+[Mike Sartain](https://twitter.com/Mike_Sart)
+
+[Rich Geldreich](https://twitter.com/richgel999) 
+
+[Peter Lohrmann](https://twitter.com/LohrmannPeter)
+
+[John McDonald](https://twitter.com/basisspace)
