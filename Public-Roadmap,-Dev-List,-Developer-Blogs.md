@@ -2,7 +2,7 @@
 
 [Dev List](http://lists.voglproj.com/listinfo.cgi/dev-voglproj.com)
 
-Blogs
+## Blogs
 
 [Mike Sartain](http://linux-debugger-bits.blogspot.com/)
 
