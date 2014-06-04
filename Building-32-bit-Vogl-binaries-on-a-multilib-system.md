@@ -51,11 +51,3 @@ And then ran cmake and built like:
 If you had to manually build libunwind then you may need to explicitly tell cmake where to find these with options such as:
 
 `-DLIBUNWIND_LIBRARY=/path/to/libunwind/lib/libunwind.so -DLIBUNWIND_INCLUDE_DIR=/path/to/libunwind/include`
-
-## Building against your own manually built libs (e.g. mesa or sdl2)
-
-Currently Vogl's build scripts are geared towards building against system libraries and don't generally use pkg-config to locate libraries which you may be used to.
-
-If you are building mesa manually for example then you may want to use this branch of Vogl for now, which updates the build scripts to use pkg-config to locate libGL, libGLU and SDL2 and allows the paths to be explicitly over-ridden as cached cmake variables:
-
-[https://github.com/rib/vogl/tree/rib/linux-pkg-config-fixes](https://github.com/rib/vogl/tree/rib/linux-pkg-config-fixes)
