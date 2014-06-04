@@ -26,7 +26,7 @@ Here's a example bash script that'll create a full-stream trace of the executabl
 ```code
 # trace.sh
 #!/bin/bash
-export VOGL_CMD_LINE="--vogl_debug --vogl_dump_stats --vogl_tracefile trace.bin --vogl_pause"
+export VOGL_CMD_LINE="--vogl_debug --vogl_tracefile trace.bin --vogl_pause"
 export LD_PRELOAD=/home/richg/dev/vogl_build/bin/libvogltrace32.so
 $*
 ```
@@ -142,7 +142,7 @@ Note: The replay will flicker while paused on a single frame at the moment becau
 ```code
 # single_frame_tracing.sh
 #!/bin/bash
-export VOGL_CMD_LINE="--vogl_debug --vogl_dump_stats --vogl_tracepath ./ --vogl_pause"
+export VOGL_CMD_LINE="--vogl_debug --vogl_tracepath ./ --vogl_pause"
 export LD_PRELOAD=/home/richg/dev/vogl_build/bin/libvogltrace32.so
 $*
 ```
