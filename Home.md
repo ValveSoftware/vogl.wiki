@@ -21,3 +21,5 @@
 [voglgen tool](https://github.com/ValveSoftware/vogl/wiki/voglgen-tool)
 
 [Early Raw Notes on JSON, trace packets, history of code, etc.](https://github.com/ValveSoftware/vogl/wiki/Early-Raw-Notes-on-JSON,-trace-packets,-history-of-code,-etc.)
+
+[Building 32 bit Vogl binaries on a multilib system](https://github.com/ValveSoftware/vogl/wiki/Building-32-bit-Vogl-binaries-on-a-multilib-system)
