@@ -48,7 +48,7 @@ If tracing causes your game to hitch, try writing the trace file to a SSD. You m
 **- Basic replay of a trace:**
 
 ```code
-/home/richg/dev/vogl_build/bin/voglreplay32 trace
+~/dev/vogl_build/bin/voglreplay32 replay trace
 ```
 
 ***
@@ -110,7 +110,7 @@ voglreplay32 parse dump/jdump newtrace.bin
 **- To trim any type of trace (full-stream or a already trimmed trace) to a new trace file:**
 
 ```code
-voglreplay32 newtrace.bin --trim_file trimmed.bin --trim_len 2 --trim_frame 10
+voglreplay32 replay newtrace.bin --trim_file trimmed.bin --trim_len 2 --trim_frame 10
 ```
 
 ***
@@ -118,7 +118,7 @@ voglreplay32 newtrace.bin --trim_file trimmed.bin --trim_len 2 --trim_frame 10
 **- To play back a trace endlessly (useful for very short trimmed traces):**
 
 ```code
-voglreplay32 trimmed.bin --endless
+voglreplay32 replay trimmed.bin --endless
 ```
 
 Feel free to edit JSON traces (and the loose files they refer to) as they are played back endlessly and see the results in semi-real time. Right now, if you introduce an error (like a compile or program link failure) the replayer will stop (we would like to flesh this feature out eventually).
@@ -183,7 +183,7 @@ There are many more --find options, see the help text for info. You can also jus
 
 **- To dump trace statistics (GL func and extension histogram, etc.):**
 
-```voglreplay32 --info trace.bin```
+```voglreplay32 info trace.bin```
 
 ***
 
@@ -191,7 +191,7 @@ There are many more --find options, see the help text for info. You can also jus
 
 ```code
 mkdir dump
-voglreplay32 steam_trimmed2 -dump_framebuffer_on_draw -dump_framebuffer_on_draw_prefix dump/cap
+voglreplay32 replay steam_trimmed2 -dump_framebuffer_on_draw -dump_framebuffer_on_draw_prefix dump/cap
 ```
 
 You'll wind up with a potentially large number of PNG files beginning with the "cap" prefix in the "dump" directory, like this:
