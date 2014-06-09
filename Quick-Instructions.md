@@ -10,8 +10,8 @@ Then make sure you have the right build of vogl. If your app is 32-bit, you need
 
 **- Tracing using steamlauncher.sh**
 
-    vogl/bin/steamlauncher.sh --gameid vogl/vogl_build/bin/glxspheres32
-    vogl/bin/steamlauncher.sh --gameid vogl/vogl_build/bin/glxspheres64 --amd64
+    vogl/bin/steamlauncher.sh vogl/vogl_build/bin/glxspheres32
+    vogl/bin/steamlauncher.sh vogl/vogl_build/bin/glxspheres64
 
 You should now have something like the following in your temp directory:
 
@@ -68,7 +68,7 @@ You can do single/multi-frame snapshots of glretrace's output too -- it's just a
 **- To play back a trace with verbose debug output:**
 
 ```code
-voglreplay32 --debug --verbose trace
+voglreplay32 replay --debug --verbose trace
 ```
 
 ***
@@ -76,7 +76,7 @@ voglreplay32 --debug --verbose trace
 **- Force debug contexts during replaying:**
 
 ```code
-voglreplay32 trace --force_debug_context
+voglreplay32 replay --force_debug_context trace
 ```
 
 *** 
@@ -84,7 +84,7 @@ voglreplay32 trace --force_debug_context
 **- Highest performance playback speed (no glGetErrors(), no divergence checks):**
 
 ```code
-voglreplay32 trace --benchmark
+voglreplay32 replay --benchmark trace
 ```
 
 ***
@@ -93,7 +93,7 @@ voglreplay32 trace --benchmark
 
 ```code
 mkdir dump
-voglreplay32 trace --dump dump/jdump
+voglreplay32 replay --dump dump/jdump trace
 voglreplay32 dump/jdump
 ```
 
@@ -102,7 +102,7 @@ voglreplay32 dump/jdump
 **- Read a JSON trace and compile it back to a single file binary trace file:**
 
 ```code
-voglreplay32 --parse dump/jdump newtrace.bin
+voglreplay32 parse dump/jdump newtrace.bin
 ```
 
 ***
