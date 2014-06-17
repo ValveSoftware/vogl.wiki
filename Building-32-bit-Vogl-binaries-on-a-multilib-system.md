@@ -1,5 +1,7 @@
 Since successfully building 32 bit Vogl binaries on a multilib Arch Linux system, I thought it might be helpful to others to write up a few notes here about some of the snags I hit...
 
+_Note: Since commit ca79c9b39f7d4 building 32 bit Vogl binaries on a multilib x86_64 system has become pretty straight forward and the only substantial thing left documented here is how to manually build 32 bit libunwind binaries on ArchLinux. This page may be deleted or renamed in the near future_
+
 This approach is an alternative to using a 32 bit chroot, e.g. built with the scripts in the [vogl_chroot](https://bitbucket.org/raddebugger/vogl_chroot/src/3b278d4a40d9?at=master) repo.
 
 # Prerequisites
@@ -29,23 +31,10 @@ I configured it as follows:
 
 # Compiling Vogl
 
-Currently Vogl's -DBUILD_X64=Off cmake option isn't quite enough for the build system to know how to build 32 bit binaries (at least it wasn't for me). To work around this I made a top level Toolchain-gcc-m32.cmake file as follows:
-
-    set(CMAKE_SYSTEM_NAME Linux)
-    set(CMAKE_C_COMPILER gcc)
-    set(CMAKE_C_FLAGS -m32)
-    set(CMAKE_CXX_COMPILER g++)
-    set(CMAKE_CXX_FLAGS -m32)
-    set(CMAKE_SYSTEM_LIBRARY_PATH /lib32 /usr/lib32 /usr/local/lib32)
-    set(CMAKE_IGNORE_PATH /lib /usr/lib /usr/lib64 /usr/local/lib)
-    set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
-    set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
-    set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
-
-And then ran cmake and built like:
+It used to be that you needed to create a standalone toolchain.cmake file to make this work, but since ca79c9b39f7d4, Vogl's build system aims to Just Work™ on a multilib, x86_64 based system if you pass the -DBUILD_X64=Off option to cmake:
 
     mkdir -p vogl/vogl_build/bin/debug32 && cd $_
-    cmake -DCMAKE_TOOLCHAIN_FILE=../../../Toolchain-gcc-m32.cmake -DCMAKE_BUILD_TYPE=Debug -DBUILD_X64=Off ../../..
+    cmake -DCMAKE_BUILD_TYPE=Debug -DBUILD_X64=Off ../../..
     make -j 10
 
 If you had to manually build libunwind then you may need to explicitly tell cmake where to find these with options such as:
