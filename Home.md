@@ -2,6 +2,8 @@
 
 [Quick Tracing/Replaying/Trimming Instructions](https://github.com/ValveSoftware/vogl/wiki/Quick-Instructions)
 
+[Realtime Trace Editing During Replay](https://github.com/ValveSoftware/vogl/wiki/Realtime-VOGL-Trace-Editing)
+
 [vogl Limitations](https://github.com/ValveSoftware/vogl/wiki/Notes-on-vogl-limitations)
 
 [Release Notes](https://github.com/ValveSoftware/vogl/wiki/Change-Notes)
