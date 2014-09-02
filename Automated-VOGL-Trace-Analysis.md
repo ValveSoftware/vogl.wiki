@@ -10,17 +10,11 @@ Here's an example vogl_analysis.py cmd line: **python vogl_analysis.py --vogl_pa
 Here are the details of what this command will do:
 
 1. Perform a dump on the bin file and analyze state to identify FSs that are used for specified frame #1
-
 2. Run specified "game_trace.bin" and loop 100 times (default "loop_count <#>") on frame #1 and record FPS & time as baseline
-
 3. Foreach FS used in the frame:
-
-   a. Use FSPP to generate null version of that FS
-
-   b. Run "game_trace.bin" 100 times with null version of this single FS
-
-   c. Record FPS & time w/ this FS null
-
+   1. Use FSPP to generate null version of that FS
+   2. Run "game_trace.bin" 100 times with null version of this single FS
+   3. Record FPS & time w/ this FS null
 4. Report out FPS vs. baseline for each FS as null
 
 The final report is sorted by FS with highest % perf vs. the baseline to the lowest % perf vs. baseline.  In general, the % perf vs. baseline should indicate the relative impact of each particular FS on the overall performance of the frame.
