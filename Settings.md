@@ -92,22 +92,63 @@ With Debug marker groups checked (render API calls now contained within debug ma
 ##### Debug marker groups
 Allows grouping of calls for specific blocks of API call streams.  
   
-| |
-|:---:|
-| *Enable nesting of glPush/PopDebugGroup* |
-| ![Debug marker groups setting](https://github.com/lawlove/vogl/wiki/images/pushdebuggroup-settings.png) ![Debug marker groups calltree](https://github.com/lawlove/vogl/wiki/images/calltree-pushdebuggroup.png)
-| *Use the message argument as the group name* |
-| ![Debug marker groups name setting](https://github.com/lawlove/vogl/wiki/images/pushdebuggroup-name-settings.png) ![Debug marker groups name calltree](https://github.com/lawlove/vogl/wiki/images/calltree-pushdebuggroup-name.png)
-| *Hide the terminating group call* |
-| ![Debug marker groups hide setting](https://github.com/lawlove/vogl/wiki/images/pushdebuggroup-hide-settings.png) ![Debug marker groups hide calltree](https://github.com/lawlove/vogl/wiki/images/calltree-pushdebuggroup-hide.png)
+<table>
+<tr>
+<td colspan="2" align="center"><i>
+Enable nesting of glPush/PopDebugGroup
+</i></td>
+</tr>
+<tr valign="top">
+<td colspan="2">
+<img src="https://github.com/lawlove/vogl/wiki/images/pushdebuggroup-settings.png"/>
+<img src="https://github.com/lawlove/vogl/wiki/images/calltree-pushdebuggroup.png"/>
+</td>
+</tr>
+<td colspan="2" align="center"><i>
+Use the message argument as the group name
+</i></td>
+</tr>
+<tr valign="top">
+<td>
+<img src="https://github.com/lawlove/vogl/wiki/images/pushdebuggroup-name-settings.png"/>
+</td>
+<td>
+<img src="https://github.com/lawlove/vogl/wiki/images/calltree-pushdebuggroup-name.png"/>
+</td>
+</tr>
+<tr>
+<td colspan="2" align="center"><i>
+Hide the terminating group call
+</i></td>
+</tr>
+<tr valign="top">
+<td>
+<img src="https://github.com/lawlove/vogl/wiki/images/pushdebuggroup-hide-settings.png"/>
+</td>
+<td>
+<img src="https://github.com/lawlove/vogl/wiki/images/calltree-pushdebuggroup-hide.png"/>
+</td>
+</tr>
+</table>
 <br>
 ##### Nest options
-Nest options are a list of checkable pairs of API calls that can be nested
+Nest options are a list of checkable pairs of API calls that can be nested. When Nest options is checked, the State/Render groups checkbox is unchecked.
 
-| |
-|:---:|
-| *Enable Nest options* |
-| ![Nested options settings](https://github.com/lawlove/vogl/wiki/images/nest-options-settings.png) ![Nest options calltree](https://github.com/lawlove/vogl/wiki/images/nested-groups.png)
+<table>
+<tr>
+<td colspan="2" align="center"><i>
+Enable Nest options
+</i></td>
+</tr>
+<tr valign="top">
+<td>
+<img src="https://github.com/lawlove/vogl/wiki/images/nest-options-settings.png"/>
+</td>
+<td>
+<img src="https://github.com/lawlove/vogl/wiki/images/nested-groups.png"/>
+</td>
+</tr>
+</table>
 <br>
 ##### Special case _glEnd_
 API call **glEnd** is a special case in that it is both a Render call and terminator of a Nest option (glBegin/glEnd). This affected the decision for the initial implementation of State/Render groups and Nest options to be mutually exclusive. If both were enabled, and if glBegin/glEnd were embedded within another nest (e.g. glNewList/glEndList) within a State group, then when the glEnd API call is encountered, the State group would terminate and a new Render group would be initiated before the parent nest is terminated. This breaks the uniformity of nested calls. When the parent nest terminator (e.g., glEndList) is subsequently encountered in the new group there is no matched parent.
@@ -117,7 +158,7 @@ Even though glBegin/glEnd is listed under Nest options and the Nest options grou
 <table>
 <tr>
 <td colspan="2" align="center"><i>
-Without nested glBegin/glEnd calls enabled
+State/Render groups with <b>unchecked</b> nested glBegin/glEnd calls
 </i></td>
 </tr>
 <tr valign="top">
@@ -130,7 +171,7 @@ Without nested glBegin/glEnd calls enabled
 </tr>
 <tr valign="top">
 <td colspan="2" align="center"><i>
-With nested glBegin/glEnd calls
+State/Render groups with <b>checked</b> nested glBegin/glEnd calls
 </i></td>
 </tr>
 <tr valign="top">
@@ -142,12 +183,3 @@ With nested glBegin/glEnd calls
 </td>
 </tr>
 </table>
-
-<!--- Need top vertical alignment...
-| |
-|:---:|
-| *Without nested glBegin/glEnd calls enabled*
-| ![State/Render groups expanded](https://github.com/lawlove/vogl/wiki/images/nest-options-no-glbeginend.png) ![State/Render groups expanded](https://github.com/lawlove/vogl/wiki/images/state-render-groups-expanded.png)
-| *With nested glBegin/glEnd calls*
-| ![State/Render groups expanded](https://github.com/lawlove/vogl/wiki/images/nest-options-glbeginend.png) ![State/Render groups with glBegin/glEnd nests](https://github.com/lawlove/vogl/wiki/images/state-render-groups-nested.png)
---->
