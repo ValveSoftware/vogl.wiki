@@ -19,19 +19,21 @@ except using https instead of ssh:
 git clone https://github.com/lawlove/vogl.wiki.git wiki
 
 Added an images directory, copied over images, committed, and pushed. Then embedded in the wiki page by pointing to the github URL
+                                      *** End Note ***
 --->
 ![Settings dialog startup tab](https://github.com/lawlove/vogl/wiki/images/vogl-settings-startup.png)
 
 ## Groups tab  
 The Groups tab controls how the API call tree is displayed. Any changes made and saved on this page takes effect immediately.  There are three types of groups:
-* **State/Render groups**
-* **Debug marker groups**
-* **Nested calls**
+* <a href="#staterendergroups">**State/Render groups**</a>
+* <a href="#debugmarkergroups">**Debug marker groups**</a>
+* <a href="#nestedcalls">**Nested calls**</a>
   
 Checkboxes for **State/Render groups** and **Nest options** are mutually exclusive (except for **glBegin/glEnd** explained below). Checking one of these two checkboxes will cause the other one to be unchecked.
 
 ![Settings dialog groups tab](https://github.com/lawlove/vogl/wiki/images/vogl-settings-groups.png)
-  
+
+<a name="staterendergroups"></a>  
 ##### State/Render groups
 This view accumulates API calls into either ***State changes*** or ***Render*** groups. API calls that cause a write to the framebuffer are render calls. All other API calls are considered state changes. 
 
@@ -89,6 +91,7 @@ With Debug marker groups checked (render API calls now contained within debug ma
 | ![State/Render with debug marker](https://github.com/lawlove/vogl/wiki/images/staterender-pushdebug.png) ![State/Render groups with marker debug groups](https://github.com/lawlove/vogl/wiki/images/state-render-groups-debug.png)
 --->
 <br>
+<a name="debugmarkergroups"></a>
 ##### Debug marker groups
 Allows grouping of calls for specific blocks of API call streams.  
   
@@ -131,6 +134,7 @@ Hide the terminating group call
 </tr>
 </table>
 <br>
+<a name="nestedcalls"></a>
 ##### Nest options
 Nest options are a list of checkable pairs of API calls that can be nested. When Nest options is checked, the State/Render groups checkbox is unchecked.
 
