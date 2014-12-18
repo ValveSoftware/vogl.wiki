@@ -24,11 +24,12 @@ Added an images directory, copied over images, committed, and pushed. Then embed
 ![Settings dialog startup tab](https://github.com/lawlove/vogl/wiki/images/vogl-settings-startup.png)
 
 ## Groups tab  
-The Groups tab controls how the API call tree is displayed. Any changes made and saved on this page takes effect immediately.  There are three types of groups:
+The Groups tab UI corresponds to the "groups" data section of the Startup tab. The Groups tab allows different views for displaying the API call tree in terms of groupings. Any changes made and saved on this tab takes effect immediately.  There are three types of groupings that can be used (or a flat view if none are selected):
 * <a href="#staterendergroups">**State/Render groups**</a>
 * <a href="#debugmarkergroups">**Debug marker groups**</a>
 * <a href="#nestedcalls">**Nested calls**</a>
   
+**Note:**  
 Checkboxes for **State/Render groups** and **Nest options** are mutually exclusive (except for **glBegin/glEnd** explained below). Checking one of these two checkboxes will cause the other one to be unchecked.
 
 ![Settings dialog groups tab](https://github.com/lawlove/vogl/wiki/images/vogl-settings-groups.png)
