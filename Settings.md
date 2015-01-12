@@ -28,6 +28,7 @@ The Groups tab UI corresponds to the "groups" data section of the Startup tab. T
 * <a href="#staterendergroups">**State/Render groups**</a>
 * <a href="#debugmarkergroups">**Debug marker groups**</a>
 * <a href="#nestedcalls">**Nested calls**</a>
+* <a href="#glEnd">**Special case glEnd**</a>
   
 **Note:**  
 Checkboxes for **State/Render groups** and **Nest options** are mutually exclusive (except for **glBegin/glEnd** explained below). Checking one of these two checkboxes will cause the other one to be unchecked.
@@ -38,7 +39,7 @@ Checkboxes for **State/Render groups** and **Nest options** are mutually exclusi
 ##### State/Render groups
 This view accumulates API calls into either ***State changes*** or ***Render*** groups. API calls that cause a write to the framebuffer are render calls. All other API calls are considered state changes. 
 
-If both **Debug marker groups**  and **State/Render groups** checkboxes are checked then debug marker groups take priority. State/render collections will terminate if a debug marker group API call is initiated (e.g., glPushDebugGroup) and remain inactive until the debug marker group is terminated.
+If both **Debug marker groups**  and **State/Render groups** checkboxes are checked then debug marker groups take priority. State/Render collections will terminate if a debug marker group API call is initiated (e.g., glPushDebugGroup) and remain inactive until the debug marker group is terminated (in this case glPopDebugGroup)
 
 <table>
 <tr>
@@ -155,8 +156,9 @@ Enable Nest options
 </tr>
 </table>
 <br>
+<a name="glEnd"></a>
 ##### Special case _glEnd_
-API call **glEnd** is a special case in that it is both a Render call and terminator of a Nest option (glBegin/glEnd). This affected the decision for the initial implementation of State/Render groups and Nest options to be mutually exclusive. If both were enabled, and if glBegin/glEnd were embedded within another nest (e.g. glNewList/glEndList) within a State group, then when the glEnd API call is encountered, the State group would terminate and a new Render group would be initiated before the parent nest is terminated. This breaks the uniformity of nested calls. When the parent nest terminator (e.g., glEndList) is subsequently encountered in the new group there is no matched parent.
+API call **glEnd** is a special case in that it is both a Render call and the terminator of a Nest option (glBegin/glEnd). This affected the decision for the initial implementation of State/Render groups and Nest options to be mutually exclusive. If both were enabled, and if glBegin/glEnd were embedded within another nest (e.g. glNewList/glEndList) within a State group, then when the glEnd API call is encountered, the State group would terminate and a new Render group would be initiated before the parent nest is terminated. This breaks the uniformity of nested calls. When the parent nest terminator (e.g., glEndList) is subsequently encountered in the new group there is no matched parent.
 
 Even though glBegin/glEnd is listed under Nest options and the Nest options group box is unchecked when State/Render groups is checked, the status of the glBegin/glEnd checkbox will still affect how the State/Render groups view displays glBegin/glEnd API calls. If the glBegin/glEnd checkbox is *unchecked* then Render groups will only display the **glEnd** call. If the glBegin/glEnd checkbox is *checked* then Render groups will display the **glBegin/glEnd** call nest.
 
