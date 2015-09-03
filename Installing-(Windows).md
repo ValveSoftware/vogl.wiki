@@ -22,7 +22,7 @@ Start the Qt 5.* for Desktop command prompt and run vcvarsall.bat
 cd to the directory containing the Vogl and externals directories and run:   
     mkdir vogl-master\vogl_build\x64  
     cd vogl-master\vogl_build\x64  
-    cmake -DQt5_DIR="C:\Qt\5.3\msvc2013_64_opengl\lib\cmake\Qt5" -G "Visual Studio 12 2013 Win64" ..\..     
+    cmake -DQt5_DIR="C:\Qt\5.3\msvc2013_64_opengl\lib\cmake\Qt5" -G "Visual Studio 12 2013 Win64" ..\\..     
  
 You should now have a file called 'ALL_BUILD.vcxproj'   
 You can build from this command-prompt by running:  
