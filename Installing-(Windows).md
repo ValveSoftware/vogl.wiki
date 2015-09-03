@@ -21,4 +21,4 @@ If you need the latest version or a different build configuration you may need t
  
 You should now have a file called 'ALL_BUILD.vcxproj'   
 You can build from this command-prompt by running:  
-    * `msbuild ALL_BUILD.vcxproj /p:configuration=debug`
+* `msbuild ALL_BUILD.vcxproj /p:configuration=debug`
