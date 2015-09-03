@@ -4,6 +4,14 @@ Unofficial binaries are available from http://goo.gl/tkNSx9 (Currently 32bit MSV
 ## Option 2 Build from source
 If you need the latest version or a different build configuration you may need to build from source.
 ### Requirements:
+* Microsoft Visual Studio (Community edition is sufficient)
+* Qt 5 from http://www.qt.io/download-open-source/ (You need msvc OpenGL matching your compiler version)
+* CMake from http://www.cmake.org/download/
+* SDL 2 source package from https://www.libsdl.org/download-2.0.php
+* Pthreads for Windows from https://www.sourceware.org/pthreads-win32/ (ftp://sourceware.org/pub/pthreads-win32/pthreads-w32-2-9-1-release.zip)
+* libturbojpeg from http://www.libjpeg-turbo.org/Main/HomePage
+
+### Build Steps
 * Install Microsoft Visual Studio, ensure that you have MSVC.  
 * Install Qt5 & CMake.  
 * Download Vogl and extract it into a directory named "vogl-master"
